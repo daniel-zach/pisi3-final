@@ -1,0 +1,14 @@
+# Dados
+pandas>=2.1
+numpy>=1.26
+pyarrow>=14
+
+# Modelagem (etapas 3 a 8)
+scikit-learn>=1.4
+xgboost>=2.0
+shap>=0.45
+
+# Dashboard (etapas 5 e 9)
+plotly>=5.20
+dash>=2.17
+gunicorn>=22

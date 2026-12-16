@@ -1,0 +1,14 @@
+# Dados brutos do INMET e dados gerados pelos scripts
+original-dataset/
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# IDE / sistema
+.idea/
+.vscode/
