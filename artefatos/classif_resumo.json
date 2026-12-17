@@ -1,0 +1,331 @@
+{
+  "inicio_deriva": "2021-05-14",
+  "melhor_na_validacao": "xgboost__regime_kmeans",
+  "criterio_escolha": "peso da classe rara fixo por algoritmo (maior PR-AUC médio na validação); hiperparâmetros pelo maior PR-AUC na validação; calibração de Platt e limiar de maior F1 na validação",
+  "pesos": {
+    "logistica": "balanced",
+    "xgboost": "10"
+  },
+  "sementes_xgboost": 10,
+  "antecedencia_h": 3,
+  "modelos": {
+    "logistica__sem_regime": {
+      "algoritmo": "logistica",
+      "conjunto": "sem_regime",
+      "coluna": "prob_logistica__sem_regime",
+      "variaveis": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "orvalho_c",
+        "deficit_orvalho",
+        "umid_pct",
+        "umid_tend_3h",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos"
+      ],
+      "params": {
+        "alpha": 100,
+        "class_weight": "balanced"
+      },
+      "calibracao": [
+        0.7996005582637989,
+        -4.277511620444736
+      ],
+      "limiar": 0.16989,
+      "pr_auc_validacao": 0.1865
+    },
+    "xgboost__sem_regime": {
+      "algoritmo": "xgboost",
+      "conjunto": "sem_regime",
+      "coluna": "prob_xgboost__sem_regime",
+      "variaveis": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "orvalho_c",
+        "deficit_orvalho",
+        "umid_pct",
+        "umid_tend_3h",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos"
+      ],
+      "params": {
+        "max_depth": 3,
+        "min_child_weight": 1,
+        "scale_pos_weight": 10,
+        "arvores_mediana": 83
+      },
+      "calibracao": [
+        0.9912462830543518,
+        -2.1769886016845703
+      ],
+      "limiar": 0.1705,
+      "pr_auc_validacao": 0.2244
+    },
+    "logistica__regime_kmeans": {
+      "algoritmo": "logistica",
+      "conjunto": "regime_kmeans",
+      "coluna": "prob_logistica__regime_kmeans",
+      "variaveis": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "orvalho_c",
+        "deficit_orvalho",
+        "umid_pct",
+        "umid_tend_3h",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos",
+        "regime_0",
+        "regime_1",
+        "regime_2"
+      ],
+      "params": {
+        "alpha": 100,
+        "class_weight": "balanced"
+      },
+      "calibracao": [
+        0.8039685481198066,
+        -4.275223843265217
+      ],
+      "limiar": 0.17303,
+      "pr_auc_validacao": 0.1873
+    },
+    "xgboost__regime_kmeans": {
+      "algoritmo": "xgboost",
+      "conjunto": "regime_kmeans",
+      "coluna": "prob_xgboost__regime_kmeans",
+      "variaveis": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "orvalho_c",
+        "deficit_orvalho",
+        "umid_pct",
+        "umid_tend_3h",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos",
+        "regime_0",
+        "regime_1",
+        "regime_2"
+      ],
+      "params": {
+        "max_depth": 2,
+        "min_child_weight": 5,
+        "scale_pos_weight": 10,
+        "arvores_mediana": 96
+      },
+      "calibracao": [
+        1.0290875434875488,
+        -2.1950316429138184
+      ],
+      "limiar": 0.18076,
+      "pr_auc_validacao": 0.2255
+    },
+    "logistica__prob_gmm": {
+      "algoritmo": "logistica",
+      "conjunto": "prob_gmm",
+      "coluna": "prob_logistica__prob_gmm",
+      "variaveis": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "orvalho_c",
+        "deficit_orvalho",
+        "umid_pct",
+        "umid_tend_3h",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos",
+        "prob_gmm_0",
+        "prob_gmm_1",
+        "prob_gmm_2"
+      ],
+      "params": {
+        "alpha": 1,
+        "class_weight": "balanced"
+      },
+      "calibracao": [
+        0.7735090779029749,
+        -4.279113624801098
+      ],
+      "limiar": 0.17208,
+      "pr_auc_validacao": 0.1882
+    },
+    "xgboost__prob_gmm": {
+      "algoritmo": "xgboost",
+      "conjunto": "prob_gmm",
+      "coluna": "prob_xgboost__prob_gmm",
+      "variaveis": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "orvalho_c",
+        "deficit_orvalho",
+        "umid_pct",
+        "umid_tend_3h",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos",
+        "prob_gmm_0",
+        "prob_gmm_1",
+        "prob_gmm_2"
+      ],
+      "params": {
+        "max_depth": 2,
+        "min_child_weight": 5,
+        "scale_pos_weight": 10,
+        "arvores_mediana": 90
+      },
+      "calibracao": [
+        1.0415301322937012,
+        -2.1822571754455566
+      ],
+      "limiar": 0.16821,
+      "pr_auc_validacao": 0.2235
+    },
+    "logistica__sem_umidade": {
+      "algoritmo": "logistica",
+      "conjunto": "sem_umidade",
+      "coluna": "prob_logistica__sem_umidade",
+      "variaveis": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos"
+      ],
+      "params": {
+        "alpha": 100,
+        "class_weight": "balanced"
+      },
+      "calibracao": [
+        0.7826653581749384,
+        -4.219951141352799
+      ],
+      "limiar": 0.12124,
+      "pr_auc_validacao": 0.1824
+    },
+    "xgboost__sem_umidade": {
+      "algoritmo": "xgboost",
+      "conjunto": "sem_umidade",
+      "coluna": "prob_xgboost__sem_umidade",
+      "variaveis": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos"
+      ],
+      "params": {
+        "max_depth": 2,
+        "min_child_weight": 5,
+        "scale_pos_weight": 10,
+        "arvores_mediana": 75
+      },
+      "calibracao": [
+        1.1719422340393066,
+        -2.0452334880828857
+      ],
+      "limiar": 0.16496,
+      "pr_auc_validacao": 0.2148
+    },
+    "referencia__climatologia": {
+      "algoritmo": "referencia",
+      "conjunto": "climatologia",
+      "coluna": "prob_referencia__climatologia",
+      "variaveis": [
+        "mes",
+        "periodo_dia"
+      ],
+      "params": {},
+      "calibracao": null,
+      "limiar": 0.08056,
+      "pr_auc_validacao": 0.0247
+    },
+    "referencia__so_chuva_recente": {
+      "algoritmo": "referencia",
+      "conjunto": "so_chuva_recente",
+      "coluna": "prob_referencia__so_chuva_recente",
+      "variaveis": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h"
+      ],
+      "params": {},
+      "calibracao": [
+        1.003650594601308,
+        -0.011316750994169547
+      ],
+      "limiar": 0.18754,
+      "pr_auc_validacao": 0.1688
+    },
+    "referencia__persistencia": {
+      "algoritmo": "referencia",
+      "conjunto": "persistencia",
+      "coluna": "precip_3h",
+      "variaveis": [
+        "precip_3h"
+      ],
+      "params": {},
+      "calibracao": null,
+      "limiar": 10.4,
+      "pr_auc_validacao": 0.1516
+    }
+  }
+}

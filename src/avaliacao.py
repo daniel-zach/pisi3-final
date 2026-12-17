@@ -34,24 +34,49 @@ def blocos(df: pd.DataFrame, episodio: pd.Series) -> pd.Series:
     return df["codigo"].astype(str) + "_" + dia.dt.strftime("%Y-%m-%d")
 
 
-def ic_bootstrap(df: pd.DataFrame, metrica: Callable[[pd.DataFrame], float],
-                 n: int = 1000, nivel: float = 0.95, seed: int = SEED) -> dict:
-    """Valor da métrica e intervalo de confiança por bootstrap de blocos de dias."""
-    df = df.reset_index(drop=True)
+def reamostras(df: pd.DataFrame, n: int, seed: int = SEED):
+    """Sorteia n reamostras de blocos de dias, com reposição. Devolve as linhas
+    de cada bloco e um gerador com os blocos sorteados em cada reamostra.
+    Espera um índice 0..n-1."""
     codigos, _ = pd.factorize(blocos(df, marcar_episodios(df)))
     ordem = np.argsort(codigos, kind="stable")
     linhas_por_bloco = np.split(ordem, np.flatnonzero(np.diff(codigos[ordem])) + 1)
     n_blocos = len(linhas_por_bloco)
 
-    rng = np.random.default_rng(seed)
-    valores = []
-    for _ in range(n):
-        sorteio = rng.integers(0, n_blocos, n_blocos)
-        idx = np.concatenate([linhas_por_bloco[b] for b in sorteio])
-        valores.append(metrica(df.iloc[idx]))
+    def gerar():
+        rng = np.random.default_rng(seed)
+        for _ in range(n):
+            yield rng.integers(0, n_blocos, n_blocos)
+    return linhas_por_bloco, gerar()
+
+
+def ic_bootstrap(df: pd.DataFrame, metrica: Callable[[pd.DataFrame], float],
+                 n: int = 1000, nivel: float = 0.95, seed: int = SEED) -> dict:
+    """Valor da métrica e intervalo de confiança por bootstrap de blocos de dias."""
+    linha = ic_bootstrap_varias(df, {"m": metrica}, n, nivel, seed).iloc[0]
+    return {"valor": linha["valor"], "ic_inf": linha["ic_inf"], "ic_sup": linha["ic_sup"],
+            "blocos": int(linha["blocos"])}
+
+
+def ic_bootstrap_varias(df: pd.DataFrame, metricas: dict[str, Callable[[pd.DataFrame], float]],
+                        n: int = 1000, nivel: float = 0.95, seed: int = SEED) -> pd.DataFrame:
+    """Como ic_bootstrap, mas para várias métricas sobre as mesmas reamostras.
+    Assim a diferença entre dois modelos é medida de forma pareada."""
+    df = df.reset_index(drop=True)
+    linhas_por_bloco, sorteios = reamostras(df, n, seed)
+    n_blocos = len(linhas_por_bloco)
+    valores = {nome: [] for nome in metricas}
+    for sorteio in sorteios:
+        amostra = df.iloc[np.concatenate([linhas_por_bloco[b] for b in sorteio])]
+        for nome, f in metricas.items():
+            valores[nome].append(f(amostra))
     alfa = (1 - nivel) / 2
-    inf, sup = np.nanquantile(valores, [alfa, 1 - alfa])
-    return {"valor": metrica(df), "ic_inf": inf, "ic_sup": sup, "blocos": n_blocos}
+    linhas = []
+    for nome, f in metricas.items():
+        v = np.asarray(valores[nome], dtype=float)
+        inf, sup = np.nanquantile(v, [alfa, 1 - alfa]) if np.isfinite(v).any() else (np.nan, np.nan)
+        linhas.append({"metrica": nome, "valor": f(df), "ic_inf": inf, "ic_sup": sup, "blocos": n_blocos})
+    return pd.DataFrame(linhas)
 
 
 def ic_por_grupo(df: pd.DataFrame, metrica: Callable[[pd.DataFrame], float],

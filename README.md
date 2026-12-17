@@ -2,7 +2,7 @@
 
 Projeto de Machine Learning com dados horários das estações automáticas do
 INMET em Pernambuco (2018 a jun/2024) para entender e prever chuva forte
-(>= 10 mm nas próximas 3 horas) no Litoral/Mata, no Agreste e no Sertão, com
+(>= 10 mm nas próximas 3horas) no Litoral/Mata, no Agreste e no Sertão, com
 descoberta de regimes meteorológicos por clusterização, explicação por SHAP,
 análise de justiça e um dashboard em Plotly Dash. Os regimes e os outliers são
 estudados na estação do Recife, a que mais registra chuva forte; os padrões
@@ -20,7 +20,7 @@ regionais usam as 13 estações.
 original-dataset/   CSVs anuais do INMET (Brasil inteiro; não versionados)
 data/interim/       pe_horario.parquet   – só PE, colunas padronizadas
 data/processed/     pe_features.parquet  – variáveis derivadas, alvo e divisão
-data/modelos/       scaler, PCA, K-Means e GMM treinados
+data/modelos/       scaler, PCA, K-Means, GMM e classificadores treinados
 artefatos/          tabelas pequenas lidas pelo dashboard (versionadas)
 reports/            tabelas de cobertura e resultados
 src/config.py       caminhos, estações, regiões e parâmetros
@@ -35,6 +35,7 @@ src/figuras.py      figuras Plotly (usadas no dashboard; HTML em reports/figuras
 src/umidade.py      verificação de falha do sensor de umidade (comparação com as vizinhas)
 src/eda_estado.py   padrões que antecedem a chuva forte nas 13 estações de PE
 src/figuras_estado.py figuras da análise de Pernambuco
+src/classificacao.py regressão logística e XGBoost, com e sem os regimes
 src/malha_pe.py    contorno de PE e divisas dos municípios para o mapa (artefatos/pe_mapa.geojson)
 src/componentes.py  pedaços de layout do dashboard
 app.py              dashboard em Plotly Dash (lê só artefatos/)
@@ -54,11 +55,12 @@ python -m src.preprocess        # ~10 s
 python -m src.avaliacao         # ~3 s  (subgrupos e composição das regiões)
 python -m src.clustering        # ~1,5 min
 python -m src.eda               # ~40 s
-python -m src.figuras           # ~5 s  (HTML em reports/figuras/, fora do git)
+python -m src.figuras           # ~5 s  (HTML em reports/figuras/)
 python -m src.eda_estado        # ~1,5 min
-python -m src.malha_pe          # ~5 s  (só se quiser refazer o mapa; precisa de internet e shapely)
+python -m src.malha_pe          # ~5 s  (para refazer o mapa; precisa de internet e shapely)
 python -m src.figuras_estado    # ~5 s
-python app.py                   # dashboard em http://127.0.0.1:8050
+python -m src.classificacao     # ~2,5 min
+python app.py                   # dashboard
 ```
 
 ## Dados e decisões do pré-processamento
@@ -70,10 +72,10 @@ python app.py                   # dashboard em http://127.0.0.1:8050
   janelas olhem horas reais.
 - **Alvo**: `alvo = 1` se a chuva somada em t+1, t+2 e t+3 for >= 10 mm. Só
   entram horas com as três medições futuras presentes.
-- **Variáveis** (só informação até t): chuva na hora, em 3 h, 6 h e 24 h (as
+- **Variáveis** (só informação até t): chuva na hora, em 3h, 6h e 24h (as
   somas exigem todas as horas da janela);
   anomalia de pressão (pressão menos a média da estação em 2018-19, para
-  comparar estações de altitudes diferentes) e sua tendência em 3 h;
+  comparar estações de altitudes diferentes) e sua tendência em 3h;
   temperatura, ponto de orvalho, déficit de orvalho, umidade e sua tendência;
   radiação; hora e mês cíclicos.
 - **Mudança de local**: a estação de Caruaru foi transferida em 2018 (cerca de
@@ -120,14 +122,14 @@ Os padrões são procurados em 2018-2020 e conferidos em 2021-2024. As variávei
 viram desvio do normal de cada estação, mês e hora (média de 2018-2020).
 - **Quando**: Litoral/Mata de abril a julho, à noite e de madrugada; Sertão de
   dezembro a abril, da tarde à noite; Agreste de fevereiro a abril, à tarde.
-- **Como começa**: só 24% dos episódios do Litoral começam sem chuva nas 6 h
+- **Como começa**: só 24% dos episódios do Litoral começam sem chuva nas 6h
   anteriores, contra 44% no Agreste e 65% no Sertão.
-- **O que vem antes** (chuva que vira forte x chuva que fica fraca, 6 h antes do
+- **O que vem antes** (chuva que vira forte x chuva que fica fraca, 6h antes do
   início): ar mais úmido (ponto de orvalho mais alto) e vento de leste mais fraco
   nas três regiões; no interior, menos vento de sul; no Sertão, vento mais calmo
   e pressão mais baixa; no Agreste, mais calor.
 - **Melhor variável sozinha (AUC)**: ponto de orvalho medido no Agreste e no
-  Sertão (0,85); chuva nas últimas 6 h no Litoral (0,84). A ordem se repete em
+  Sertão (0,85); chuva nas últimas 6h no Litoral (0,84). A ordem se repete em
   2021-2024.
 - **Limiar de umidade**: no interior, abaixo de 18 °C de ponto de orvalho a
   chuva forte quase não acontece; a partir de 20 °C a chance fica 20 a 40 vezes
@@ -135,3 +137,40 @@ viram desvio do normal de cada estação, mês e hora (média de 2018-2020).
 - **Sensor de umidade de Cabrobó** com falha de fev/2019 a dez/2020
   (`artefatos/estado_umidade_suspeita.csv`): umidade, orvalho e déficit desse
   período ficam fora da análise, assim como a umidade do Recife depois da deriva.
+
+## Classificação no Recife
+- **Modelos**: regressão logística e XGBoost, cada um com quatro conjuntos de
+  variáveis: sem regime; com o regime do K-Means; com a probabilidade de cada
+  regime no GMM; e sem as variáveis de umidade (umidade, sua tendência, ponto de
+  orvalho e déficit de orvalho). Este último também fica sem regime, porque os
+  regimes são calculados com essas variáveis.
+- **Referências**: climatologia (frequência de chuva forte por mês e período do
+  dia no treino); persistência (alerta quando a chuva das últimas 3h chega a
+  x mm, com x escolhido na validação); e uma regressão logística só com a chuva
+  da última hora, 3h e 6h.
+- **Escolha**: treino em 2018-19; tudo o mais é escolhido na validação (2020).
+  O peso da classe rara (`class_weight` na logística, `scale_pos_weight` no
+  XGBoost) é um só por algoritmo, o de maior PR-AUC médio nos conjuntos com e
+  sem regime. Os demais hiperparâmetros saem pelo maior PR-AUC.
+- **XGBoost com 10 sementes**: a previsão é a média das 10, e a variação de cada
+  semente sozinha fica em `artefatos/classif_sementes.csv`.
+- **Métricas** (`artefatos/classif_metricas.csv`), com IC 95% por bootstrap de
+  blocos de dias: PR-AUC, ROC-AUC, Brier e, no limiar, precisão, recall, F1, CSI
+  e % de horas em alerta. Cada uma em todas as horas, nas horas sem chuva nas
+  últimas 3h (o início da chuva) e nas horas com chuva (a continuação).
+- **Por episódio** (`artefatos/classif_episodios.csv`): se houve alerta, se ele
+  veio na primeira hora positiva ou até 3h antes (antecipado) e o atraso
+  mediano em horas.
+- **Diferenças entre modelos** são pareadas (mesmas reamostras,
+  `artefatos/classif_diferencas.csv`). São muitas comparações para 32
+  episódios, então devem ser lidas como exploratórias.
+- **Deriva de umidade**: a validação e o teste são separados em antes e depois
+  de 14/05. Em 2020 o sensor estava bom, então o mesmo corte serve de controle
+  para separar o efeito do sensor do efeito da época do ano
+  (`artefatos/classif_deriva_controle.csv`).
+- **O modelo não reconhe o início**: nenhum modelo dá alerta
+  em hora sem chuva nas 3h anteriores, e quase nenhum episódio recebe alerta
+  antes de a chuva começar. No Recife há só 25 a 26 horas de evento sem chuva
+  anterior por ano, poucas demais para treinar a previsão do início. Essa
+  pergunta fica para o modelo com todas as estações de PE: no Sertão, 65% dos
+  episódios começam sem chuva nas 6h anteriores.
