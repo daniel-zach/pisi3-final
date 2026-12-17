@@ -52,3 +52,8 @@ COORDENADAS = {
     "A351": (-8.60, -38.58), "A307": (-9.39, -40.52), "A366": (-7.89, -40.10),
     "A370": (-8.06, -39.10),
 }
+
+# Modelos treinados (gerados pelos scripts, não versionados)
+MODELS_DIR = ROOT / "data" / "modelos"
+# Tabelas pequenas que o dashboard lê (versionadas, vão junto no deploy)
+ARTEFATOS_DIR = ROOT / "artefatos"

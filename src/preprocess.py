@@ -3,6 +3,7 @@
 Entrada: data/interim/pe_horario.parquet (saída de src.extract_pe)
 Saída:   data/processed/pe_features.parquet
          reports/cobertura_estacao_ano.csv
+         reports/pluviometro_sequencias_zero.csv
 
 Cada linha é uma estação em uma hora t. Todas as variáveis usam só
 informação disponível até t; o alvo olha para t+1..t+3.
@@ -16,6 +17,7 @@ from src.config import (MIN_COVERAGE, PE_FEATURES_PARQUET, PE_RAW_PARQUET,
                         PROCESSED_DIR, RECIFE, REGIAO_POR_ESTACAO, REPORTS_DIR,
                         TARGET_HORIZON_H, TARGET_THRESHOLD_MM, TRAIN_YEARS,
                         VAL_YEARS)
+from src.pluviometro import apagar_chuva_suspeita, periodos_suspeitos
 
 # Faixas físicas plausíveis; fora delas o valor vira NaN
 FAIXAS = {
@@ -28,13 +30,16 @@ FAIXAS = {
 }
 HORAS_NOITE_UTC = {22, 23, 0, 1, 2, 3, 4, 5, 6, 7, 8}  # 19h às 5h no horário local
 
-# Variáveis que entram nos modelos (a lista final é decidida nas etapas 3 e 6)
+# Variáveis usadas nos modelos
 FEATURES = [
     "precip_mm", "precip_3h", "precip_6h", "precip_24h",
     "pressao_anom", "pressao_tend_3h", "temp_c", "orvalho_c", "deficit_orvalho",
-    "umid_pct", "umid_tend_3h", "radiacao_kjm2", "vento_vel_ms", "vento_rajada_ms",
-    "vento_u", "vento_v", "hora_sin", "hora_cos", "mes_sin", "mes_cos",
+    "umid_pct", "umid_tend_3h", "radiacao_kjm2",
+    "hora_sin", "hora_cos", "mes_sin", "mes_cos",
 ]
+# O anemômetro do Recife ficou sem dados de set/2019 a nov/2020, então o vento
+# fica no arquivo só como registro e não entra nos modelos
+VENTO = ["vento_vel_ms", "vento_rajada_ms", "vento_u", "vento_v"]
 
 
 def limpar_faixas(df: pd.DataFrame) -> pd.DataFrame:
@@ -145,6 +150,10 @@ def main():
     bruto["estacao"] = bruto["estacao"].astype(str)
     df = limpar_faixas(bruto)
     df = grade_horaria(df)
+    # Pluviômetro que registra 0 mm enquanto chove: a chuva desses dias vira faltante
+    sequencias = periodos_suspeitos(df)
+    sequencias.to_csv(REPORTS_DIR / "pluviometro_sequencias_zero.csv", index=False)
+    df = apagar_chuva_suspeita(df, sequencias)
     df = pd.concat([por_estacao(g.copy()) for _, g in df.groupby("codigo")], ignore_index=True)
     df = derivadas_gerais(df)
     df = anomalia_pressao(df)
@@ -164,7 +173,7 @@ def main():
 
     colunas = (["datahora_utc", "datahora_local", "codigo", "estacao", "regiao", "altitude",
                 "ano", "mes", "hora_local", "epoca", "periodo_dia", "divisao", "recife",
-                "pressao_mb"] + FEATURES + ["completa", "chuva_prox_3h", "alvo"])
+                "pressao_mb"] + FEATURES + VENTO + ["completa", "chuva_prox_3h", "alvo"])
     df = df[colunas].sort_values(["codigo", "datahora_utc"]).reset_index(drop=True)
     for c in ["codigo", "estacao", "regiao", "epoca", "periodo_dia", "divisao"]:
         df[c] = df[c].astype("category")
@@ -172,6 +181,9 @@ def main():
 
     print(f"{len(df)} linhas, {df['codigo'].nunique()} estações, "
           f"{int(df['alvo'].sum())} horas com evento ({100 * df['alvo'].mean():.2f}%)")
+    suspeitas = sequencias[sequencias["suspeito"]]
+    print(f"Pluviômetro: {len(suspeitas)} sequências de 0 mm suspeitas ({suspeitas['dias'].sum()} dias) "
+          f"em {suspeitas['codigo'].nunique()} estações; a chuva desses dias foi apagada")
     print(f"Estações-ano descartadas por cobertura < {MIN_COVERAGE:.0%}: {(~cob['mantida']).sum()} de {len(cob)}")
     rec = df[df["recife"]]
     print("Recife por divisão:")

@@ -1,0 +1,11 @@
+{
+  "versao": "anomalias_sem_radiacao",
+  "k": 3,
+  "gmm_covariancia": "full",
+  "componentes_pca": 4,
+  "variancia_explicada": 0.9028,
+  "ari_treino": 0.7591,
+  "nmi_treino": 0.6865,
+  "concordancia_treino": 0.9229,
+  "linhas": 32424
+}

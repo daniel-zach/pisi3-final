@@ -1,0 +1,25 @@
+divisao,epoca,periodo_dia,grupo_usado,horas,horas_evento,episodios,episodios_grupo
+teste,chuvosa (mar-ago),madrugada,chuvosa (mar-ago) · madrugada,1065,34,13,13
+teste,chuvosa (mar-ago),manhã,chuvosa (mar-ago) · manhã + tarde,1086,31,9,16
+teste,chuvosa (mar-ago),noite,chuvosa (mar-ago) · noite,1079,43,14,14
+teste,chuvosa (mar-ago),tarde,chuvosa (mar-ago) · manhã + tarde,1092,21,10,16
+teste,seca (set-fev),madrugada,seca (set-fev),776,8,3,4
+teste,seca (set-fev),manhã,seca (set-fev),786,4,3,4
+teste,seca (set-fev),noite,seca (set-fev),782,0,0,4
+teste,seca (set-fev),tarde,seca (set-fev),786,0,0,4
+treino,chuvosa (mar-ago),madrugada,chuvosa (mar-ago) · madrugada,2199,59,24,24
+treino,chuvosa (mar-ago),manhã,chuvosa (mar-ago) · manhã + tarde,2206,60,22,27
+treino,chuvosa (mar-ago),noite,chuvosa (mar-ago) · noite,2204,61,25,25
+treino,chuvosa (mar-ago),tarde,chuvosa (mar-ago) · manhã + tarde,2205,21,9,27
+treino,seca (set-fev),madrugada,seca (set-fev),1994,9,4,9
+treino,seca (set-fev),manhã,seca (set-fev),2076,6,3,9
+treino,seca (set-fev),noite,seca (set-fev),2043,6,4,9
+treino,seca (set-fev),tarde,seca (set-fev),2076,5,2,9
+validacao,chuvosa (mar-ago),madrugada,chuvosa (mar-ago) · madrugada + manhã,1088,26,10,15
+validacao,chuvosa (mar-ago),manhã,chuvosa (mar-ago) · madrugada + manhã,1104,29,9,15
+validacao,chuvosa (mar-ago),noite,chuvosa (mar-ago) · noite + tarde,1100,18,8,12
+validacao,chuvosa (mar-ago),tarde,chuvosa (mar-ago) · noite + tarde,1104,12,6,12
+validacao,seca (set-fev),madrugada,seca (set-fev),1089,7,3,8
+validacao,seca (set-fev),manhã,seca (set-fev),1092,5,2,8
+validacao,seca (set-fev),noite,seca (set-fev),1092,5,3,8
+validacao,seca (set-fev),tarde,seca (set-fev),1092,2,1,8

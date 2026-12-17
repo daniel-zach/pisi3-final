@@ -1,0 +1,8 @@
+componente,variancia,acumulada,usada
+PC1,0.4487,0.4487,True
+PC2,0.185,0.6338,True
+PC3,0.1429,0.7767,True
+PC4,0.1261,0.9028,True
+PC5,0.0956,0.9984,False
+PC6,0.0016,1.0,False
+PC7,0.0,1.0,False

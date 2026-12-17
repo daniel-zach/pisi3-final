@@ -1,0 +1,118 @@
+"""Ferramentas para avaliar métricas com poucos eventos independentes.
+
+Uso: python -m src.avaliacao   (gera reports/subgrupos_recife.csv)
+"""
+from typing import Callable
+
+import numpy as np
+import pandas as pd
+
+from src.config import PE_FEATURES_PARQUET, REPORTS_DIR
+
+INTERVALO_EPISODIO_H = 6
+MIN_EPISODIOS = 10
+SEED = 42
+
+
+def marcar_episodios(df: pd.DataFrame) -> pd.Series:
+    """Número do episódio de cada hora positiva; -1 nas horas sem evento."""
+    pos = df.loc[df["alvo"] == 1, ["codigo", "datahora_utc"]].sort_values(["codigo", "datahora_utc"])
+    distancia = pos["datahora_utc"].diff()
+    nova = (pos["codigo"] != pos["codigo"].shift()) | (distancia > pd.Timedelta(hours=INTERVALO_EPISODIO_H))
+    episodio = pd.Series(-1, index=df.index)
+    episodio.loc[pos.index] = nova.cumsum().values - 1
+    return episodio
+
+
+def blocos(df: pd.DataFrame, episodio: pd.Series) -> pd.Series:
+    dia = df["datahora_local"].dt.normalize()
+    # Todas as horas de um episódio vão para o dia em que ele começou
+    inicio = dia[episodio >= 0].groupby(episodio[episodio >= 0]).transform("min")
+    dia = dia.copy()
+    dia.loc[inicio.index] = inicio
+    return df["codigo"].astype(str) + "_" + dia.dt.strftime("%Y-%m-%d")
+
+
+def ic_bootstrap(df: pd.DataFrame, metrica: Callable[[pd.DataFrame], float],
+                 n: int = 1000, nivel: float = 0.95, seed: int = SEED) -> dict:
+    """Valor da métrica e intervalo de confiança por bootstrap de blocos de dias."""
+    df = df.reset_index(drop=True)
+    codigos, _ = pd.factorize(blocos(df, marcar_episodios(df)))
+    ordem = np.argsort(codigos, kind="stable")
+    linhas_por_bloco = np.split(ordem, np.flatnonzero(np.diff(codigos[ordem])) + 1)
+    n_blocos = len(linhas_por_bloco)
+
+    rng = np.random.default_rng(seed)
+    valores = []
+    for _ in range(n):
+        sorteio = rng.integers(0, n_blocos, n_blocos)
+        idx = np.concatenate([linhas_por_bloco[b] for b in sorteio])
+        valores.append(metrica(df.iloc[idx]))
+    alfa = (1 - nivel) / 2
+    inf, sup = np.nanquantile(valores, [alfa, 1 - alfa])
+    return {"valor": metrica(df), "ic_inf": inf, "ic_sup": sup, "blocos": n_blocos}
+
+
+def subgrupos(df: pd.DataFrame, pai: str, filho: str, min_episodios: int = MIN_EPISODIOS) -> pd.Series:
+    """Rótulo de subgrupo para cada hora (ex.: pai = época, filho = período do dia).
+
+    Dentro de cada pai, os filhos com poucos episódios são juntados, do menor
+    para o maior, até o grupo ter pelo menos `min_episodios`. Se o pai inteiro
+    não chega ao mínimo, ele vira um grupo só, e a métrica dele deve ser lida
+    com cuidado (intervalo de confiança largo)."""
+    episodio = marcar_episodios(df)
+    rotulo = pd.Series("", index=df.index, dtype="object")
+    for valor_pai, g in df.groupby(pai, observed=True):
+        ep = episodio[g.index]
+        eps_por_filho = {f: set(ep[(g[filho] == f) & (ep >= 0)]) for f in g[filho].unique()}
+        ordem = sorted(eps_por_filho, key=lambda f: len(eps_por_filho[f]))
+
+        grupos, atual, eps = [], [], set()
+        for f in ordem:
+            atual.append(f)
+            eps |= eps_por_filho[f]
+            if len(eps) >= min_episodios:
+                grupos.append(atual)
+                atual, eps = [], set()
+        if atual:
+            if grupos:
+                grupos[-1] += atual   # sobra pequena vai para o último grupo formado
+            else:
+                grupos.append(atual)  # o pai inteiro tem poucos episódios
+
+        for membros in grupos:
+            nome = f"{valor_pai} · {' + '.join(sorted(map(str, membros)))}"
+            if len(grupos) == 1 and len(membros) > 1:
+                nome = str(valor_pai)
+            rotulo[g.index[g[filho].isin(membros)]] = nome
+    return rotulo
+
+
+def main():
+    df = pd.read_parquet(PE_FEATURES_PARQUET)
+    df = df[df["recife"]].reset_index(drop=True)
+    df["episodio"] = marcar_episodios(df)
+
+    partes = []
+    for nome, g in df.groupby("divisao", observed=True):
+        g = g.copy()
+        g["grupo_usado"] = subgrupos(g, "epoca", "periodo_dia")
+        tabela = (g.groupby(["epoca", "periodo_dia", "grupo_usado"], observed=True)
+                   .agg(horas=("alvo", "size"), horas_evento=("alvo", "sum"),
+                        episodios=("episodio", lambda s: s[s >= 0].nunique()))
+                   .reset_index())
+        por_grupo = g[g["episodio"] >= 0].groupby("grupo_usado")["episodio"].nunique()
+        tabela["episodios_grupo"] = tabela["grupo_usado"].map(por_grupo).fillna(0).astype(int)
+        tabela.insert(0, "divisao", nome)
+        partes.append(tabela)
+    saida = pd.concat(partes, ignore_index=True)
+    saida.to_csv(REPORTS_DIR / "subgrupos_recife.csv", index=False)
+
+    pd.set_option("display.width", 200)
+    print(f"Episódios no Recife: {df.loc[df['episodio'] >= 0, 'episodio'].nunique()}")
+    print(f"Subgrupos época × período (mínimo de {MIN_EPISODIOS} episódios):")
+    print(saida.to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
