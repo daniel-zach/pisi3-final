@@ -30,13 +30,17 @@ src/avaliacao.py    episódios, bootstrap por blocos de dias, subgrupos e
 src/clustering.py   PCA + K-Means e GMM no Recife
 src/eda.py          análise exploratória dos regimes e dos outliers
 src/figuras.py      figuras Plotly (usadas no dashboard; HTML em reports/figuras/)
+src/componentes.py  pedaços de layout do dashboard
+app.py              dashboard em Plotly Dash (lê só artefatos/)
+paginas/            páginas do dashboard
+assets/             estilo do dashboard
 ```
 
 ## Como reproduzir
 ```bash
 python -m venv .venv
 .venv\Scripts\Activate.ps1      # Windows PowerShell (cmd: .venv\Scripts\activate; Linux/macOS: source .venv/bin/activate)
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # requirements.txt tem só o que o dashboard usa
 
 # Coloque 2018.csv ... 2024.csv do INMET em original-dataset/
 python -m src.extract_pe        # ~30 s
@@ -45,6 +49,7 @@ python -m src.avaliacao         # ~3 s  (subgrupos e composição das regiões)
 python -m src.clustering        # ~1,5 min
 python -m src.eda               # ~40 s
 python -m src.figuras           # ~5 s  (HTML em reports/figuras/, fora do git)
+python app.py                   # dashboard em http://127.0.0.1:8050
 ```
 
 ## Dados e decisões do pré-processamento

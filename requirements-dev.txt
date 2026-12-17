@@ -1,0 +1,9 @@
+# Tudo o que os scripts de análise e modelagem usam, além do dashboard
+-r requirements.txt
+scikit-learn>=1.4
+scipy>=1.11
+joblib>=1.3
+xgboost>=2.0
+shap>=0.45
+kaleido>=1.0
+dash[cloud]==4.5.2
