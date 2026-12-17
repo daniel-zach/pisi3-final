@@ -6,6 +6,7 @@ todas são salvas em HTML em reports/figuras/.
 Uso: python -m src.figuras   (depois de src.eda)
 """
 import json
+import textwrap
 from functools import lru_cache
 
 import numpy as np
@@ -53,18 +54,35 @@ def ler_json(nome: str) -> dict:
     return json.loads((ARTEFATOS_DIR / nome).read_text(encoding="utf-8"))
 
 
+def quebrar(texto: str, largura: int) -> list[str]:
+    # Quebra o texto em linhas, porque o Plotly não faz isso no título
+    return textwrap.wrap(texto, largura) or [""]
+
+
 def estilo(fig: go.Figure, titulo: str, subtitulo: str = "", altura: int = 460,
            paineis: bool = False) -> go.Figure:
-    # Com painéis, a legenda sobe um pouco para não cobrir o título de cada um
-    texto = f"<b>{titulo}</b>" + (f"<br><span style='font-size:13px;color:{TEXTO_2}'>{subtitulo}</span>"
-                                   if subtitulo else "")
+    # De cima para baixo: título, subtítulo, legenda e títulos dos painéis. Cada faixa tem a altura
+    # contada em pixels, para que uma não invada a outra.
+    linhas_titulo = quebrar(titulo, 90)
+    linhas_sub = quebrar(subtitulo, 140) if subtitulo else []
+    texto = "<b>" + "<br>".join(linhas_titulo) + "</b>"
+    if linhas_sub:
+        texto += "<br>" + "<br>".join(f"<span style='font-size:13px;color:{TEXTO_2}'>{l}</span>"
+                                      for l in linhas_sub)
+    topo = 12 + 22 * len(linhas_titulo) + 18 * len(linhas_sub) + 8
+    tem_legenda = fig.layout.showlegend is not False and sum(
+        1 for t in fig.data if t.showlegend is not False and t.name) >= 2
+    margem_topo = topo + (28 if tem_legenda else 0) + (34 if paineis else 14)
+    # Linhas a mais no título ou no subtítulo aumentam a figura, para o gráfico não encolher
+    altura += 22 * (len(linhas_titulo) - 1) + 18 * max(len(linhas_sub) - 1, 0)
     fig.update_layout(
-        title=dict(text=texto, x=0, xanchor="left", font=dict(size=17, color=TEXTO)),
+        title=dict(text=texto, x=0, xanchor="left", y=1 - 14 / altura, yref="container", yanchor="top",
+                   pad=dict(l=2), font=dict(size=17, color=TEXTO)),
         template="plotly_white", height=altura,
         font=dict(family="system-ui, -apple-system, 'Segoe UI', sans-serif", size=13, color=TEXTO),
-        margin=dict(l=60, r=30, t=(90 if subtitulo else 60) + (60 if paineis else 0), b=50),
-        legend=dict(orientation="h", yanchor="bottom", y=1.07 if paineis else 1.0, x=0, title_text="",
-                    font=dict(color=TEXTO_2)),
+        margin=dict(l=60, r=30, t=margem_topo, b=50),
+        legend=dict(orientation="h", yref="container", y=1 - topo / altura, yanchor="top", x=0,
+                    title_text="", font=dict(color=TEXTO_2)),
         hoverlabel=dict(bgcolor="white", font_size=13), bargap=0.25,
     )
     fig.update_xaxes(gridcolor=GRADE, linecolor=EIXO, tickfont=dict(color=TEXTO_2), title_font=dict(color=TEXTO_2))
@@ -310,8 +328,7 @@ def fig_outliers_por_mes(metodo: str = "outlier") -> go.Figure:
     fig = go.Figure(go.Scatter(x=d["data"], y=d[metodo] * 100, mode="lines+markers",
                                name=METODOS_OUTLIER[metodo], line=dict(color=DESTAQUE, width=2),
                                marker=dict(size=6), hovertemplate="%{x|%m/%Y}: %{y:.1f}% das horas<extra></extra>"))
-    fig.add_hline(y=1, line=dict(color=CINZA, dash="dot", width=1), annotation_position="top left",
-                  annotation_text="≈1% esperado (limite do treino)", annotation_font_color=TEXTO_2)
+    fig.add_hline(y=1, line=dict(color=CINZA, dash="dot", width=1))
     inicio = pd.Timestamp(resumo["inicio_deriva"])
     fig.add_vline(x=inicio, line=dict(color=TEXTO_2, dash="dash", width=1))
     fig.add_annotation(x=inicio, y=0.8, yref="paper", text=f"deriva da umidade<br>({inicio:%d/%m/%Y})",
@@ -323,8 +340,8 @@ def fig_outliers_por_mes(metodo: str = "outlier") -> go.Figure:
                       annotation_font_color=TEXTO_2)
     fig.update_yaxes(title_text="% das horas do mês", rangemode="tozero")
     return estilo(fig, f"Outliers por mês: {METODOS_OUTLIER[metodo]}",
-                  "O teste tem cerca do triplo do esperado, e o aumento começa junto com a deriva do "
-                  "sensor de umidade.", 420)
+                  "A linha pontilhada marca o 1% esperado pelo limite do treino. O teste tem cerca do triplo "
+                  "disso, e o aumento começa junto com a deriva do sensor de umidade.", 420)
 
 
 def fig_umidade_diaria() -> go.Figure:
@@ -338,9 +355,7 @@ def fig_umidade_diaria() -> go.Figure:
     fig.add_trace(go.Scatter(x=d["data"], y=d["umid_max"], mode="lines", name="máximo do dia",
                              line=dict(color=DESTAQUE, width=1), showlegend=False,
                              hovertemplate="%{x|%d/%m/%Y}: %{y:.0f}%<extra></extra>"), 1, 1)
-    fig.add_hline(y=teto, line=dict(color="#dc3c3d", dash="dot", width=1), row=1, col=1,
-                  annotation_text=f"maior valor de 2018-2020 ({teto:.0f}%)", annotation_font_color=TEXTO_2,
-                  annotation_position="top left")
+    fig.add_hline(y=teto, line=dict(color="#dc3c3d", dash="dot", width=1), row=1, col=1)
     seca = d.set_index("data")["umid_media_sem_chuva"].rolling(30, min_periods=15).mean()
     fig.add_trace(go.Scatter(x=seca.index, y=seca, mode="lines", line=dict(color=DESTAQUE, width=2),
                              showlegend=False, hovertemplate="%{x|%d/%m/%Y}: %{y:.1f}%<extra></extra>"), 2, 1)
@@ -350,7 +365,8 @@ def fig_umidade_diaria() -> go.Figure:
     fig.update_yaxes(title_text="%", row=2, col=1)
     return estilo(fig, "Deriva do sensor de umidade do Recife em 2021",
                   f"A partir de {inicio:%d/%m/%Y} o sensor passa do teto que nunca tinha passado em três anos, "
-                  "inclusive em dias secos.", 560)
+                  f"inclusive em dias secos. A linha vermelha pontilhada marca o maior valor de 2018-2020 "
+                  f"({teto:.0f}%).", 560)
 
 
 def fig_umidade_por_hora() -> go.Figure:

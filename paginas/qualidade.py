@@ -7,7 +7,7 @@ from src.figuras import (METODOS_OUTLIER, NOME_DIVISAO, ORDEM_DIVISAO, decimal, 
                          fig_outliers_por_mes, fig_outliers_univariados, fig_umidade_diaria,
                          fig_umidade_estacoes, fig_umidade_por_hora, ler, ler_json)
 
-dash.register_page(__name__, path="/qualidade", name="Outliers e qualidade dos dados", order=2)
+dash.register_page(__name__, path="/qualidade", name="Outliers e qualidade dos dados", order=3)
 
 picos = ler("eda_outliers_picos.csv")
 conc = ler("eda_outliers_concordancia.csv")
@@ -31,8 +31,9 @@ def taxa_ic(grupo: str, divisao: str) -> str:
 
 layout = html.Div([
     html.H1("Outliers e qualidade dos dados"),
-    html.P("Quais horas fogem do comum, se elas são erro de medição ou tempo de verdade, e o que isso muda "
-           "nos regimes e no ano de teste.", className="lead"),
+    html.P("Quais horas do Recife fogem do comum, se elas são erro de medição ou tempo de verdade, e o que "
+           "isso muda nos regimes e no ano de teste. A checagem do sensor de umidade das outras estações está "
+           "na página Estações e regiões.", className="lead"),
 
     html.H2("1. Outliers de uma variável só"),
     leitura("Os limites (3 vezes a distância entre os quartis) vêm do treino. No valor medido quase nada passa "

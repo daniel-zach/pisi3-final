@@ -1,10 +1,12 @@
-# PISI3 – Final: previsão de chuva forte no Recife
+# PISI3 – Final: previsão de chuva forte em Pernambuco
 
 Projeto de Machine Learning com dados horários das estações automáticas do
-INMET em Pernambuco (2018 a jun/2024) para prever chuva forte (>= 10 mm nas
-próximas 3 horas) no Recife, com descoberta de regimes meteorológicos por
-clusterização, explicação por SHAP, análise de justiça e um dashboard em
-Plotly Dash.
+INMET em Pernambuco (2018 a jun/2024) para entender e prever chuva forte
+(>= 10 mm nas próximas 3 horas) no Litoral/Mata, no Agreste e no Sertão, com
+descoberta de regimes meteorológicos por clusterização, explicação por SHAP,
+análise de justiça e um dashboard em Plotly Dash. Os regimes e os outliers são
+estudados na estação do Recife, a que mais registra chuva forte; os padrões
+regionais usam as 13 estações.
 
 ## Perguntas de pesquisa
 - **PP1**: Que regimes meteorológicos aparecem no Recife após a redução de
@@ -30,6 +32,10 @@ src/avaliacao.py    episódios, bootstrap por blocos de dias, subgrupos e
 src/clustering.py   PCA + K-Means e GMM no Recife
 src/eda.py          análise exploratória dos regimes e dos outliers
 src/figuras.py      figuras Plotly (usadas no dashboard; HTML em reports/figuras/)
+src/umidade.py      verificação de falha do sensor de umidade (comparação com as vizinhas)
+src/eda_estado.py   padrões que antecedem a chuva forte nas 13 estações de PE
+src/figuras_estado.py figuras da análise de Pernambuco
+src/malha_pe.py    contorno de PE e divisas dos municípios para o mapa (artefatos/pe_mapa.geojson)
 src/componentes.py  pedaços de layout do dashboard
 app.py              dashboard em Plotly Dash (lê só artefatos/)
 paginas/            páginas do dashboard
@@ -49,6 +55,9 @@ python -m src.avaliacao         # ~3 s  (subgrupos e composição das regiões)
 python -m src.clustering        # ~1,5 min
 python -m src.eda               # ~40 s
 python -m src.figuras           # ~5 s  (HTML em reports/figuras/, fora do git)
+python -m src.eda_estado        # ~1,5 min
+python -m src.malha_pe          # ~5 s  (só se quiser refazer o mapa; precisa de internet e shapely)
+python -m src.figuras_estado    # ~5 s
 python app.py                   # dashboard em http://127.0.0.1:8050
 ```
 
@@ -105,3 +114,24 @@ python app.py                   # dashboard em http://127.0.0.1:8050
 - **Sensibilidade**: tirar do treino até 1% das horas mais raras não muda os
   regimes (ARI >= 0,96); tirar 2% ou mais desloca a fronteira entre os regimes 1
   e 2 (ARI ~0,45). O regime úmido é a cauda de um contínuo.
+
+## Chuva forte em Pernambuco
+Os padrões são procurados em 2018-2020 e conferidos em 2021-2024. As variáveis
+viram desvio do normal de cada estação, mês e hora (média de 2018-2020).
+- **Quando**: Litoral/Mata de abril a julho, à noite e de madrugada; Sertão de
+  dezembro a abril, da tarde à noite; Agreste de fevereiro a abril, à tarde.
+- **Como começa**: só 24% dos episódios do Litoral começam sem chuva nas 6 h
+  anteriores, contra 44% no Agreste e 65% no Sertão.
+- **O que vem antes** (chuva que vira forte x chuva que fica fraca, 6 h antes do
+  início): ar mais úmido (ponto de orvalho mais alto) e vento de leste mais fraco
+  nas três regiões; no interior, menos vento de sul; no Sertão, vento mais calmo
+  e pressão mais baixa; no Agreste, mais calor.
+- **Melhor variável sozinha (AUC)**: ponto de orvalho medido no Agreste e no
+  Sertão (0,85); chuva nas últimas 6 h no Litoral (0,84). A ordem se repete em
+  2021-2024.
+- **Limiar de umidade**: no interior, abaixo de 18 °C de ponto de orvalho a
+  chuva forte quase não acontece; a partir de 20 °C a chance fica 20 a 40 vezes
+  maior.
+- **Sensor de umidade de Cabrobó** com falha de fev/2019 a dez/2020
+  (`artefatos/estado_umidade_suspeita.csv`): umidade, orvalho e déficit desse
+  período ficam fora da análise, assim como a umidade do Recife depois da deriva.

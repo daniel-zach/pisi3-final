@@ -1,0 +1,25 @@
+periodo,regiao_a,regiao_b,quando,dias,dias_com_evento_a,chance_base,chance_dado_a,razao
+2018-2020,Agreste,Litoral/Mata,mesmo dia,1083,48,0.1062,0.4167,3.9239
+2018-2020,Agreste,Litoral/Mata,dia seguinte,1082,48,0.1063,0.2708,2.5482
+2018-2020,Agreste,Sertão,mesmo dia,1083,48,0.1357,0.5417,3.9906
+2018-2020,Agreste,Sertão,dia seguinte,1082,48,0.1359,0.3958,2.9135
+2018-2020,Litoral/Mata,Agreste,mesmo dia,1083,115,0.0443,0.1739,3.9239
+2018-2020,Litoral/Mata,Agreste,dia seguinte,1082,115,0.0444,0.0609,1.3721
+2018-2020,Litoral/Mata,Sertão,mesmo dia,1096,116,0.1405,0.2155,1.5338
+2018-2020,Litoral/Mata,Sertão,dia seguinte,1095,116,0.1406,0.2241,1.5937
+2018-2020,Sertão,Agreste,mesmo dia,1083,147,0.0443,0.1769,3.9906
+2018-2020,Sertão,Agreste,dia seguinte,1082,147,0.0444,0.1293,2.9135
+2018-2020,Sertão,Litoral/Mata,mesmo dia,1096,154,0.1058,0.1623,1.5338
+2018-2020,Sertão,Litoral/Mata,dia seguinte,1095,154,0.1059,0.1753,1.655
+2021-2024,Agreste,Litoral/Mata,mesmo dia,457,9,0.1028,0.7778,7.5626
+2021-2024,Agreste,Litoral/Mata,dia seguinte,457,9,0.1028,0.2222,2.1608
+2021-2024,Agreste,Sertão,mesmo dia,803,31,0.0934,0.4516,4.8353
+2021-2024,Agreste,Sertão,dia seguinte,803,31,0.0959,0.3226,3.3641
+2021-2024,Litoral/Mata,Agreste,mesmo dia,457,47,0.0197,0.1489,7.5626
+2021-2024,Litoral/Mata,Agreste,dia seguinte,455,47,0.0198,0.0213,1.0757
+2021-2024,Litoral/Mata,Sertão,mesmo dia,540,47,0.0667,0.1277,1.9149
+2021-2024,Litoral/Mata,Sertão,dia seguinte,540,47,0.0685,0.0638,0.9316
+2021-2024,Sertão,Agreste,mesmo dia,803,75,0.0386,0.1867,4.8353
+2021-2024,Sertão,Agreste,dia seguinte,802,74,0.0387,0.0946,2.4473
+2021-2024,Sertão,Litoral/Mata,mesmo dia,540,36,0.087,0.1667,1.9149
+2021-2024,Sertão,Litoral/Mata,dia seguinte,539,34,0.0872,0.0882,1.0119

@@ -6,7 +6,7 @@ from src.figuras import (CORES_PCA, NOME_DIVISAO, ORDEM_DIVISAO, decimal, fig_es
                          fig_pca, fig_pca_cargas, fig_perfil_regimes, fig_regimes_mes_hora, fig_sensibilidade,
                          fig_taxa_chuva_recente, fig_taxa_epoca_periodo, fig_transicoes, ler, ler_json)
 
-dash.register_page(__name__, path="/regimes", name="Regimes", order=1)
+dash.register_page(__name__, path="/regimes", name="Regimes no Recife", order=1)
 
 resumo = ler_json("clusters_resumo.json")
 perfil = ler("eda_regimes_perfil.csv").set_index("regime")
@@ -24,7 +24,8 @@ def faixa(r: int) -> str:
 layout = html.Div([
     html.H1("Regimes meteorológicos do Recife"),
     html.P("Resposta à PP1: que regimes aparecem depois da redução de dimensionalidade, e se K-Means e GMM "
-           "concordam.", className="lead"),
+           "concordam. A análise usa a estação do Recife, a com mais chuva forte em Pernambuco; as outras "
+           "estações estão na página Estações e regiões.", className="lead"),
 
     html.H2("1. Redução de dimensionalidade"),
     leitura(f"Sete variáveis (pressão, temperatura, orvalho, déficit de orvalho, umidade e as tendências de "

@@ -6,4 +6,5 @@ joblib>=1.3
 xgboost>=2.0
 shap>=0.45
 kaleido>=1.0
+shapely>=2.1
 dash[cloud]==4.5.2

@@ -1,4 +1,4 @@
-"""Dashboard do projeto: previsão de chuva forte no Recife.
+"""Dashboard do projeto: previsão de chuva forte em Pernambuco.
 
 Lê só os artefatos pré-calculados em artefatos/, então não precisa dos dados
 brutos nem dos modelos para rodar.
@@ -8,7 +8,7 @@ Uso local: python app.py   (abre em http://127.0.0.1:8050)
 import dash
 from dash import Dash, Input, Output, dcc, html
 
-app = Dash(__name__, use_pages=True, pages_folder="paginas", title="Chuva forte no Recife",
+app = Dash(__name__, use_pages=True, pages_folder="paginas", title="Chuva forte em Pernambuco",
            suppress_callback_exceptions=True)
 server = app.server   # usado pelo gunicorn, se o deploy for fora do Plotly Cloud
 
@@ -16,8 +16,8 @@ app.layout = html.Div([
     dcc.Location(id="url"),
     html.Header(className="cabecalho", children=html.Div(className="cabecalho-interno", children=[
         dcc.Link(className="marca", href="/", children=[
-            html.Span("Chuva forte no Recife", className="marca-titulo"),
-            html.Span("regimes meteorológicos, outliers e previsão · dados do INMET", className="marca-sub"),
+            html.Span("Chuva forte em Pernambuco", className="marca-titulo"),
+            html.Span("regiões, regimes meteorológicos, outliers e previsão · dados do INMET", className="marca-sub"),
         ]),
         html.Nav(id="menu", className="menu"),
     ])),
