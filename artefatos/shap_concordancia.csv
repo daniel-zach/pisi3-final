@@ -1,0 +1,13 @@
+nivel,periodo,recorte,spearman,top3_logistica,top3_xgboost,em_comum_top3
+variavel,validação 2020,todas as horas,0.4242,"ponto de orvalho, mês, umidade","chuva 24 h, déficit de orvalho, chuva 3 h",0
+grupo,validação 2020,todas as horas,0.7143,"umidade, época do ano, chuva recente (1 a 6 h)","umidade, chuva recente (1 a 6 h), chuva em 24 h",2
+variavel,validação 2020,sem chuva nas últimas 3h,0.411,"ponto de orvalho, mês, umidade","déficit de orvalho, chuva 24 h, chuva 3 h",0
+grupo,validação 2020,sem chuva nas últimas 3h,0.5238,"umidade, época do ano, hora do dia","umidade, chuva recente (1 a 6 h), chuva em 24 h",1
+variavel,validação 2020,chovendo nas últimas 3h,0.6308,"ponto de orvalho, mês, umidade","chuva 24 h, déficit de orvalho, chuva 3 h",0
+grupo,validação 2020,chovendo nas últimas 3h,0.8571,"umidade, chuva recente (1 a 6 h), época do ano","umidade, chuva recente (1 a 6 h), chuva em 24 h",2
+variavel,teste 2021,todas as horas,0.3495,"ponto de orvalho, umidade, mês","chuva 24 h, déficit de orvalho, chuva 3 h",0
+grupo,teste 2021,todas as horas,0.7619,"umidade, chuva recente (1 a 6 h), época do ano","umidade, chuva recente (1 a 6 h), chuva em 24 h",2
+variavel,teste 2021,sem chuva nas últimas 3h,0.367,"ponto de orvalho, mês, umidade","déficit de orvalho, chuva 24 h, chuva 3 h",0
+grupo,teste 2021,sem chuva nas últimas 3h,0.5238,"umidade, época do ano, hora do dia","umidade, chuva recente (1 a 6 h), chuva em 24 h",1
+variavel,teste 2021,chovendo nas últimas 3h,0.6176,"ponto de orvalho, umidade, mês","chuva 24 h, déficit de orvalho, chuva 3 h",0
+grupo,teste 2021,chovendo nas últimas 3h,0.8571,"umidade, chuva recente (1 a 6 h), época do ano","umidade, chuva recente (1 a 6 h), chuva em 24 h",2

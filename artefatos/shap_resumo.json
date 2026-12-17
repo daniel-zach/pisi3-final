@@ -1,0 +1,25 @@
+{
+  "escala": "log-odds do modelo antes da calibração",
+  "xgboost": "média dos valores do TreeExplainer nas 10 sementes",
+  "inicio_deriva": "2021-05-14",
+  "bases": {
+    "logistica__sem_regime": -1.9084,
+    "logistica__regime_kmeans": -1.9618,
+    "xgboost__sem_regime": -2.046,
+    "xgboost__regime_kmeans": -2.0495
+  },
+  "episodios": [
+    {
+      "tipo": "detectado",
+      "inicio_local": "2021-05-13 04:00:00",
+      "horas_positivas": 21,
+      "chuva_max_3h": 49.8
+    },
+    {
+      "tipo": "perdido",
+      "inicio_local": "2021-03-01 05:00:00",
+      "horas_positivas": 4,
+      "chuva_max_3h": 30.8
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+periodo,algoritmo,limiar,horas_secas,horas_secas_evento,alertas_secas,prob_max_secas,prob_max_secas_evento,prob_mediana_secas_evento,prob_mediana_secas_sem_evento,chuva_secas,chuva_chovendo,escore_max_secas,escore_mediano_alertas
+validação 2020,logistica,0.16989,6605,25,0,0.10387,0.03107,0.01393,0.00194,-0.29946,0.93173,2.65454,4.01627
+teste 2021,logistica,0.16989,4912,26,0,0.0989,0.07476,0.01221,0.00304,-0.27703,1.09776,2.58631,4.04247
+validação 2020,xgboost,0.1705,6605,25,0,0.12956,0.07852,0.00855,0.00167,-0.9856,0.41746,0.277,0.78617
+teste 2021,xgboost,0.1705,4912,26,0,0.09698,0.08144,0.01326,0.00243,-0.94267,0.52543,-0.05499,0.90259

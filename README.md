@@ -36,6 +36,8 @@ src/umidade.py      verificação de falha do sensor de umidade (comparação co
 src/eda_estado.py   padrões que antecedem a chuva forte nas 13 estações de PE
 src/figuras_estado.py figuras da análise de Pernambuco
 src/classificacao.py regressão logística e XGBoost, com e sem os regimes
+src/shap_recife.py  explicação dos classificadores com SHAP
+src/figuras_shap.py figuras do SHAP
 src/malha_pe.py    contorno de PE e divisas dos municípios para o mapa (artefatos/pe_mapa.geojson)
 src/componentes.py  pedaços de layout do dashboard
 app.py              dashboard em Plotly Dash (lê só artefatos/)
@@ -60,6 +62,8 @@ python -m src.eda_estado        # ~1,5 min
 python -m src.malha_pe          # ~5 s  (para refazer o mapa; precisa de internet e shapely)
 python -m src.figuras_estado    # ~5 s
 python -m src.classificacao     # ~2,5 min
+python -m src.shap_recife       # ~5 s
+python -m src.figuras_shap      # ~5 s
 python app.py                   # dashboard
 ```
 
@@ -168,9 +172,33 @@ viram desvio do normal de cada estação, mês e hora (média de 2018-2020).
   de 14/05. Em 2020 o sensor estava bom, então o mesmo corte serve de controle
   para separar o efeito do sensor do efeito da época do ano
   (`artefatos/classif_deriva_controle.csv`).
-- **O modelo não reconhe o início**: nenhum modelo dá alerta
+- **O modelo não reconhece o início**: nenhum modelo dá alerta
   em hora sem chuva nas 3h anteriores, e quase nenhum episódio recebe alerta
   antes de a chuva começar. No Recife há só 25 a 26 horas de evento sem chuva
   anterior por ano, poucas demais para treinar a previsão do início. Essa
   pergunta fica para o modelo com todas as estações de PE: no Sertão, 65% dos
   episódios começam sem chuva nas 6h anteriores.
+
+## Explicação dos classificadores (SHAP)
+- **Cálculo**: na regressão logística o SHAP é exato. No
+  XGBoost é o `TreeExplainer` em cada uma das 10 sementes, cortadas na árvore da
+  parada antecipada, e a média dos valores. Tudo na escala de log-odds antes da
+  calibração, que não muda a ordem. Seno e cosseno da hora (e do mês) são somados
+  numa variável só; as variáveis também são somadas em grupos (chuva recente,
+  chuva em 24 h, umidade, pressão, temperatura, radiação, hora, época).
+- **Duas medidas**: a média do |SHAP| (`artefatos/shap_importancia.csv`) diz quanto
+  uma variável mexe no escore; a diferença do SHAP médio entre horas com e sem
+  evento (`artefatos/shap_separacao.csv`, com IC por bootstrap de dias) diz o que
+  o modelo usa para separar as duas.
+- **Horas secas** (`artefatos/shap_horas_secas.csv`): a maior probabilidade dada
+  sem chuva nas 3h anteriores, comparada com o limiar de alerta.
+- **Regime** (`artefatos/shap_regime.csv`): peso de cada grupo com e sem o regime
+  do K-Means.
+- **Umidade antes e depois de 14/05** (`artefatos/shap_umidade_deriva.csv`):
+  contribuição média depois menos antes, em 2021 e em 2020 (controle), e a
+  diferença entre os anos.
+- **Episódios** (`artefatos/shap_episodios_tempo.csv` e `shap_episodios_cascata.csv`):
+  um episódio do teste detectado pelos dois algoritmos (o de alerta mais cedo) e
+  um perdido pelos dois (o de mais chuva), hora a hora.
+- `artefatos/shap_por_hora.parquet` guarda o SHAP de cada hora da validação e do
+  teste, com os valores medidos, para os gráficos de dependência.

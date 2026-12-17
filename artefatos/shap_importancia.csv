@@ -1,0 +1,553 @@
+periodo,recorte,algoritmo,conjunto,nivel,nome,media_abs,participacao,posicao,media,horas
+validação 2020,todas as horas,logistica,sem_regime,variavel,chuva 1 h,0.10197,0.03265,11,-0.00559,8589
+validação 2020,todas as horas,logistica,sem_regime,variavel,chuva 3 h,0.08577,0.02746,12,-0.00414,8589
+validação 2020,todas as horas,logistica,sem_regime,variavel,chuva 6 h,0.20599,0.06595,7,-0.00797,8589
+validação 2020,todas as horas,logistica,sem_regime,variavel,chuva 24 h,0.24855,0.07958,6,0.00263,8589
+validação 2020,todas as horas,logistica,sem_regime,variavel,pressão,0.01712,0.00548,13,-0.00424,8589
+validação 2020,todas as horas,logistica,sem_regime,variavel,tendência da pressão,0.13886,0.04446,9,0.00136,8589
+validação 2020,todas as horas,logistica,sem_regime,variavel,temperatura,0.01323,0.00424,14,-0.00299,8589
+validação 2020,todas as horas,logistica,sem_regime,variavel,ponto de orvalho,0.61053,0.19548,1,0.15961,8589
+validação 2020,todas as horas,logistica,sem_regime,variavel,déficit de orvalho,0.31043,0.09939,4,-0.02584,8589
+validação 2020,todas as horas,logistica,sem_regime,variavel,umidade,0.36963,0.11835,3,-0.02918,8589
+validação 2020,todas as horas,logistica,sem_regime,variavel,tendência da umidade,0.13582,0.04349,10,-0.00164,8589
+validação 2020,todas as horas,logistica,sem_regime,variavel,radiação,0.14383,0.04605,8,0.00794,8589
+validação 2020,todas as horas,logistica,sem_regime,variavel,hora,0.3019,0.09666,5,0.00283,8589
+validação 2020,todas as horas,logistica,sem_regime,variavel,mês,0.43961,0.14076,2,-0.01466,8589
+validação 2020,todas as horas,logistica,sem_regime,grupo,chuva recente (1 a 6 h),0.36903,0.13894,3,-0.0177,8589
+validação 2020,todas as horas,logistica,sem_regime,grupo,chuva em 24 h,0.24855,0.09358,5,0.00263,8589
+validação 2020,todas as horas,logistica,sem_regime,grupo,pressão,0.14538,0.05474,6,-0.00287,8589
+validação 2020,todas as horas,logistica,sem_regime,grupo,temperatura,0.01323,0.00498,8,-0.00299,8589
+validação 2020,todas as horas,logistica,sem_regime,grupo,umidade,0.99448,0.37442,1,0.10295,8589
+validação 2020,todas as horas,logistica,sem_regime,grupo,radiação,0.14383,0.05415,7,0.00794,8589
+validação 2020,todas as horas,logistica,sem_regime,grupo,hora do dia,0.3019,0.11367,4,0.00283,8589
+validação 2020,todas as horas,logistica,sem_regime,grupo,época do ano,0.43961,0.16552,2,-0.01466,8589
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,chuva 1 h,0.061,0.02054,11,-0.061,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,chuva 3 h,0.05774,0.01944,12,-0.05774,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,chuva 6 h,0.15853,0.05338,7,-0.11188,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,chuva 24 h,0.23194,0.0781,6,-0.06884,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,pressão,0.01738,0.00585,13,-0.00599,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,tendência da pressão,0.14076,0.0474,10,-0.00187,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,temperatura,0.01362,0.00459,14,-0.00553,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,ponto de orvalho,0.59249,0.1995,1,0.06767,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,déficit de orvalho,0.30659,0.10323,4,-0.10696,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,umidade,0.36159,0.12175,3,-0.1275,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,tendência da umidade,0.14206,0.04783,9,0.00269,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,radiação,0.15001,0.05051,8,-0.00564,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,hora,0.30206,0.10171,5,0.02543,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,variavel,mês,0.43407,0.14616,2,-0.07325,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,grupo,chuva recente (1 a 6 h),0.2613,0.10505,4,-0.23061,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,grupo,chuva em 24 h,0.23194,0.09324,5,-0.06884,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,grupo,pressão,0.14719,0.05918,7,-0.00787,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,grupo,temperatura,0.01362,0.00547,8,-0.00553,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,grupo,umidade,0.94726,0.38081,1,-0.1641,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,grupo,radiação,0.15001,0.0603,6,-0.00564,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,grupo,hora do dia,0.30206,0.12143,3,0.02543,6605
+validação 2020,sem chuva nas últimas 3h,logistica,sem_regime,grupo,época do ano,0.43407,0.17451,2,-0.07325,6605
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,chuva 1 h,0.23835,0.06559,8,0.17889,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,chuva 3 h,0.1791,0.04928,9,0.17429,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,chuva 6 h,0.36399,0.10016,4,0.33796,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,chuva 24 h,0.30384,0.08361,6,0.24059,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,pressão,0.01622,0.00446,13,0.00162,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,tendência da pressão,0.13254,0.03647,10,0.01213,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,temperatura,0.01196,0.00329,14,0.00546,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,ponto de orvalho,0.67059,0.18453,1,0.46569,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,déficit de orvalho,0.32323,0.08895,5,0.24425,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,umidade,0.39641,0.10908,3,0.29813,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,tendência da umidade,0.11506,0.03166,12,-0.01605,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,radiação,0.12328,0.03392,11,0.05315,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,hora,0.30137,0.08293,7,-0.07241,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,variavel,mês,0.45806,0.12605,2,0.18038,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,grupo,chuva recente (1 a 6 h),0.72768,0.22618,2,0.69114,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,grupo,chuva em 24 h,0.30384,0.09444,4,0.24059,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,grupo,pressão,0.13935,0.04331,6,0.01375,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,grupo,temperatura,0.01196,0.00372,8,0.00546,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,grupo,umidade,1.15168,0.35798,1,0.99202,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,grupo,radiação,0.12328,0.03832,7,0.05315,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,grupo,hora do dia,0.30137,0.09367,5,-0.07241,1984
+validação 2020,chovendo nas últimas 3h,logistica,sem_regime,grupo,época do ano,0.45806,0.14238,3,0.18038,1984
+teste 2021,todas as horas,logistica,sem_regime,variavel,chuva 1 h,0.12154,0.03847,11,0.01895,6912
+teste 2021,todas as horas,logistica,sem_regime,variavel,chuva 3 h,0.09769,0.03092,12,0.01417,6912
+teste 2021,todas as horas,logistica,sem_regime,variavel,chuva 6 h,0.23019,0.07286,7,0.03354,6912
+teste 2021,todas as horas,logistica,sem_regime,variavel,chuva 24 h,0.27542,0.08718,6,0.0541,6912
+teste 2021,todas as horas,logistica,sem_regime,variavel,pressão,0.01928,0.0061,13,-0.00378,6912
+teste 2021,todas as horas,logistica,sem_regime,variavel,tendência da pressão,0.13779,0.04362,10,6e-05,6912
+teste 2021,todas as horas,logistica,sem_regime,variavel,temperatura,0.01303,0.00412,14,-2e-05,6912
+teste 2021,todas as horas,logistica,sem_regime,variavel,ponto de orvalho,0.52458,0.16605,1,0.35057,6912
+teste 2021,todas as horas,logistica,sem_regime,variavel,déficit de orvalho,0.33849,0.10714,4,0.0908,6912
+teste 2021,todas as horas,logistica,sem_regime,variavel,umidade,0.41677,0.13192,2,0.12113,6912
+teste 2021,todas as horas,logistica,sem_regime,variavel,tendência da umidade,0.13925,0.04408,8,-0.00373,6912
+teste 2021,todas as horas,logistica,sem_regime,variavel,radiação,0.13857,0.04386,9,0.01484,6912
+teste 2021,todas as horas,logistica,sem_regime,variavel,hora,0.3009,0.09524,5,0.00847,6912
+teste 2021,todas as horas,logistica,sem_regime,variavel,mês,0.40576,0.12843,3,0.08593,6912
+teste 2021,todas as horas,logistica,sem_regime,grupo,chuva recente (1 a 6 h),0.42354,0.15363,2,0.06667,6912
+teste 2021,todas as horas,logistica,sem_regime,grupo,chuva em 24 h,0.27542,0.09991,5,0.0541,6912
+teste 2021,todas as horas,logistica,sem_regime,grupo,pressão,0.14423,0.05232,6,-0.00372,6912
+teste 2021,todas as horas,logistica,sem_regime,grupo,temperatura,0.01303,0.00473,8,-2e-05,6912
+teste 2021,todas as horas,logistica,sem_regime,grupo,umidade,1.05533,0.38281,1,0.55877,6912
+teste 2021,todas as horas,logistica,sem_regime,grupo,radiação,0.13857,0.05027,7,0.01484,6912
+teste 2021,todas as horas,logistica,sem_regime,grupo,hora do dia,0.3009,0.10915,4,0.00847,6912
+teste 2021,todas as horas,logistica,sem_regime,grupo,época do ano,0.40576,0.14719,3,0.08593,6912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,chuva 1 h,0.061,0.02162,11,-0.061,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,chuva 3 h,0.05774,0.02047,12,-0.05774,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,chuva 6 h,0.15793,0.05598,7,-0.10862,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,chuva 24 h,0.24013,0.08512,6,-0.04967,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,pressão,0.01901,0.00674,13,-0.00651,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,tendência da pressão,0.13955,0.04947,10,-0.00224,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,temperatura,0.01329,0.00471,14,-0.00326,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,ponto de orvalho,0.44834,0.15892,1,0.22774,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,déficit de orvalho,0.31095,0.11022,4,-0.01425,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,umidade,0.37443,0.13272,3,-0.01214,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,tendência da umidade,0.15032,0.05328,8,0.00197,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,radiação,0.1467,0.052,9,0.00029,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,hora,0.3008,0.10662,5,0.0311,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,variavel,mês,0.40096,0.14213,2,0.02107,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,grupo,chuva recente (1 a 6 h),0.25985,0.10935,4,-0.22736,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,grupo,chuva em 24 h,0.24013,0.10105,5,-0.04967,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,grupo,pressão,0.14607,0.06147,7,-0.00876,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,grupo,temperatura,0.01329,0.00559,8,-0.00326,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,grupo,umidade,0.86852,0.36549,1,0.20331,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,grupo,radiação,0.1467,0.06173,6,0.00029,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,grupo,hora do dia,0.3008,0.12658,3,0.0311,4912
+teste 2021,sem chuva nas últimas 3h,logistica,sem_regime,grupo,época do ano,0.40096,0.16873,2,0.02107,4912
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,chuva 1 h,0.27021,0.06773,8,0.21531,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,chuva 3 h,0.1958,0.04908,9,0.19078,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,chuva 6 h,0.40767,0.10218,4,0.3827,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,chuva 24 h,0.36208,0.09075,6,0.30897,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,pressão,0.01993,0.00499,13,0.00294,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,tendência da pressão,0.13347,0.03345,10,0.00573,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,temperatura,0.01239,0.00311,14,0.00795,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,ponto de orvalho,0.71183,0.17842,1,0.65227,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,déficit de orvalho,0.40614,0.1018,5,0.34881,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,umidade,0.52075,0.13053,2,0.44844,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,tendência da umidade,0.11208,0.02809,12,-0.01773,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,radiação,0.11862,0.02973,11,0.05059,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,hora,0.30115,0.07548,7,-0.04711,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,variavel,mês,0.41753,0.10465,3,0.24523,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,grupo,chuva recente (1 a 6 h),0.82555,0.22365,2,0.78879,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,grupo,chuva em 24 h,0.36208,0.09809,4,0.30897,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,grupo,pressão,0.13971,0.03785,6,0.00867,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,grupo,temperatura,0.01239,0.00336,8,0.00795,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,grupo,umidade,1.51413,0.4102,1,1.43179,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,grupo,radiação,0.11862,0.03214,7,0.05059,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,grupo,hora do dia,0.30115,0.08159,5,-0.04711,2000
+teste 2021,chovendo nas últimas 3h,logistica,sem_regime,grupo,época do ano,0.41753,0.11312,3,0.24523,2000
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,chuva 1 h,0.10464,0.03043,12,-0.00573,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,chuva 3 h,0.08783,0.02554,13,-0.00424,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,chuva 6 h,0.19637,0.0571,8,-0.00759,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,chuva 24 h,0.24252,0.07053,6,0.00257,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,pressão,0.01294,0.00376,15,-0.0032,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,tendência da pressão,0.17233,0.05012,9,0.00169,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,temperatura,0.0402,0.01169,14,0.00908,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,ponto de orvalho,0.57826,0.16816,1,0.15117,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,déficit de orvalho,0.24081,0.07003,7,-0.02004,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,umidade,0.28848,0.08389,5,-0.02278,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,tendência da umidade,0.15326,0.04457,11,-0.00185,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,radiação,0.16997,0.04943,10,0.00938,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,hora,0.32361,0.09411,4,0.00227,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,mês,0.47385,0.1378,2,-0.01615,8589
+validação 2020,todas as horas,logistica,regime_kmeans,variavel,regime,0.35364,0.10284,3,-0.03143,8589
+validação 2020,todas as horas,logistica,regime_kmeans,grupo,chuva recente (1 a 6 h),0.36371,0.12131,3,-0.01757,8589
+validação 2020,todas as horas,logistica,regime_kmeans,grupo,chuva em 24 h,0.24252,0.08089,6,0.00257,8589
+validação 2020,todas as horas,logistica,regime_kmeans,grupo,pressão,0.17706,0.05906,7,-0.00151,8589
+validação 2020,todas as horas,logistica,regime_kmeans,grupo,temperatura,0.0402,0.01341,9,0.00908,8589
+validação 2020,todas as horas,logistica,regime_kmeans,grupo,umidade,0.85349,0.28468,1,0.1065,8589
+validação 2020,todas as horas,logistica,regime_kmeans,grupo,radiação,0.16997,0.05669,8,0.00938,8589
+validação 2020,todas as horas,logistica,regime_kmeans,grupo,hora do dia,0.32361,0.10794,5,0.00227,8589
+validação 2020,todas as horas,logistica,regime_kmeans,grupo,época do ano,0.47385,0.15805,2,-0.01615,8589
+validação 2020,todas as horas,logistica,regime_kmeans,grupo,regime,0.35364,0.11796,4,-0.03143,8589
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,chuva 1 h,0.0626,0.01887,12,-0.0626,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,chuva 3 h,0.05912,0.01782,13,-0.05912,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,chuva 6 h,0.15112,0.04556,11,-0.10665,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,chuva 24 h,0.22632,0.06823,7,-0.06718,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,pressão,0.01314,0.00396,15,-0.00453,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,tendência da pressão,0.17469,0.05266,9,-0.00232,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,temperatura,0.04137,0.01247,14,0.0168,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,ponto de orvalho,0.56117,0.16918,1,0.06409,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,déficit de orvalho,0.23783,0.0717,6,-0.08297,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,umidade,0.2822,0.08508,5,-0.09951,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,tendência da umidade,0.16029,0.04832,10,0.00303,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,radiação,0.17727,0.05344,8,-0.00666,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,hora,0.32448,0.09782,4,0.01727,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,mês,0.46775,0.14102,2,-0.07944,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,regime,0.37767,0.11386,3,-0.09561,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,chuva recente (1 a 6 h),0.25671,0.0896,5,-0.22837,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,chuva em 24 h,0.22632,0.079,6,-0.06718,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,pressão,0.17935,0.0626,7,-0.00685,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,temperatura,0.04137,0.01444,9,0.0168,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,umidade,0.81401,0.28413,1,-0.11536,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,radiação,0.17727,0.06188,8,-0.00666,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,hora do dia,0.32448,0.11326,4,0.01727,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,época do ano,0.46775,0.16327,2,-0.07944,6605
+validação 2020,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,regime,0.37767,0.13182,3,-0.09561,6605
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,chuva 1 h,0.2446,0.06363,9,0.18358,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,chuva 3 h,0.1834,0.04771,10,0.17848,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,chuva 6 h,0.34698,0.09027,3,0.32217,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,chuva 24 h,0.29647,0.07713,6,0.23476,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,pressão,0.01226,0.00319,15,0.00122,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,tendência da pressão,0.16449,0.04279,11,0.01506,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,temperatura,0.03632,0.00945,14,-0.01659,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,ponto de orvalho,0.63514,0.16524,1,0.44107,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,déficit de orvalho,0.25073,0.06523,8,0.18947,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,umidade,0.30938,0.08049,5,0.23267,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,tendência da umidade,0.12983,0.03378,13,-0.01811,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,radiação,0.14568,0.0379,12,0.06281,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,hora,0.3207,0.08343,4,-0.04767,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,mês,0.49417,0.12856,2,0.19455,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,regime,0.27367,0.0712,7,0.18224,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,chuva recente (1 a 6 h),0.71992,0.2092,2,0.68422,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,chuva em 24 h,0.29647,0.08615,5,0.23476,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,pressão,0.16947,0.04924,7,0.01628,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,temperatura,0.03632,0.01055,9,-0.01659,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,umidade,0.98491,0.2862,1,0.84511,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,radiação,0.14568,0.04233,8,0.06281,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,hora do dia,0.3207,0.09319,4,-0.04767,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,época do ano,0.49417,0.1436,3,0.19455,1984
+validação 2020,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,regime,0.27367,0.07953,6,0.18224,1984
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,chuva 1 h,0.12472,0.03633,12,0.01945,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,chuva 3 h,0.10003,0.02914,13,0.01451,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,chuva 6 h,0.21943,0.06391,8,0.03197,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,chuva 24 h,0.26875,0.07828,6,0.05279,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,pressão,0.01457,0.00424,15,-0.00286,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,tendência da pressão,0.171,0.04981,9,8e-05,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,temperatura,0.03959,0.01153,14,6e-05,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,ponto de orvalho,0.49685,0.14471,1,0.33204,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,déficit de orvalho,0.26258,0.07648,7,0.07044,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,umidade,0.32527,0.09474,4,0.09453,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,tendência da umidade,0.15713,0.04577,11,-0.00421,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,radiação,0.16376,0.0477,10,0.01754,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,hora,0.32288,0.09404,5,0.00718,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,mês,0.43732,0.12737,2,0.09216,6912
+teste 2021,todas as horas,logistica,regime_kmeans,variavel,regime,0.32945,0.09596,3,0.03927,6912
+teste 2021,todas as horas,logistica,regime_kmeans,grupo,chuva recente (1 a 6 h),0.41785,0.13743,3,0.06594,6912
+teste 2021,todas as horas,logistica,regime_kmeans,grupo,chuva em 24 h,0.26875,0.08839,6,0.05279,6912
+teste 2021,todas as horas,logistica,regime_kmeans,grupo,pressão,0.17564,0.05777,7,-0.00278,6912
+teste 2021,todas as horas,logistica,regime_kmeans,grupo,temperatura,0.03959,0.01302,9,6e-05,6912
+teste 2021,todas as horas,logistica,regime_kmeans,grupo,umidade,0.88523,0.29115,1,0.4928,6912
+teste 2021,todas as horas,logistica,regime_kmeans,grupo,radiação,0.16376,0.05386,8,0.01754,6912
+teste 2021,todas as horas,logistica,regime_kmeans,grupo,hora do dia,0.32288,0.10619,5,0.00718,6912
+teste 2021,todas as horas,logistica,regime_kmeans,grupo,época do ano,0.43732,0.14383,2,0.09216,6912
+teste 2021,todas as horas,logistica,regime_kmeans,grupo,regime,0.32945,0.10836,4,0.03927,6912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,chuva 1 h,0.0626,0.0199,12,-0.0626,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,chuva 3 h,0.05912,0.01879,13,-0.05912,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,chuva 6 h,0.15055,0.04786,11,-0.10355,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,chuva 24 h,0.23432,0.07449,7,-0.04847,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,pressão,0.01437,0.00457,15,-0.00492,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,tendência da pressão,0.17319,0.05505,9,-0.00279,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,temperatura,0.04038,0.01284,14,0.00991,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,ponto de orvalho,0.42464,0.13499,2,0.2157,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,déficit de orvalho,0.24121,0.07668,6,-0.01106,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,umidade,0.29222,0.09289,5,-0.00948,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,tendência da umidade,0.16961,0.05392,10,0.00222,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,radiação,0.17336,0.05511,8,0.00034,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,hora,0.32272,0.10259,4,0.02359,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,mês,0.432,0.13733,1,0.02187,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,variavel,regime,0.35545,0.113,3,-0.03488,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,chuva recente (1 a 6 h),0.25527,0.09398,5,-0.22527,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,chuva em 24 h,0.23432,0.08627,6,-0.04847,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,pressão,0.1779,0.0655,7,-0.00771,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,temperatura,0.04038,0.01486,9,0.00991,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,umidade,0.72482,0.26685,1,0.19738,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,radiação,0.17336,0.06382,8,0.00034,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,hora do dia,0.32272,0.11881,4,0.02359,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,época do ano,0.432,0.15904,2,0.02187,4912
+teste 2021,sem chuva nas últimas 3h,logistica,regime_kmeans,grupo,regime,0.35545,0.13086,3,-0.03488,4912
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,chuva 1 h,0.2773,0.06699,8,0.22096,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,chuva 3 h,0.20051,0.04844,10,0.19537,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,chuva 6 h,0.38862,0.09388,4,0.36481,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,chuva 24 h,0.35331,0.08535,5,0.30148,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,pressão,0.01506,0.00364,15,0.00222,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,tendência da pressão,0.16564,0.04001,11,0.00711,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,temperatura,0.03765,0.00909,14,-0.02415,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,ponto de orvalho,0.6742,0.16286,1,0.61779,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,déficit de orvalho,0.31505,0.07611,7,0.27058,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,umidade,0.40642,0.09818,3,0.34999,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,tendência da umidade,0.12647,0.03055,13,-0.02001,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,radiação,0.14018,0.03386,12,0.05978,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,hora,0.32327,0.07809,6,-0.03314,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,mês,0.45038,0.1088,2,0.26478,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,variavel,regime,0.26559,0.06416,9,0.22137,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,chuva recente (1 a 6 h),0.81715,0.21298,2,0.78114,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,chuva em 24 h,0.35331,0.09208,4,0.30148,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,pressão,0.17009,0.04433,7,0.00933,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,temperatura,0.03765,0.00981,9,-0.02415,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,umidade,1.27921,0.3334,1,1.21834,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,radiação,0.14018,0.03654,8,0.05978,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,hora do dia,0.32327,0.08425,5,-0.03314,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,época do ano,0.45038,0.11738,3,0.26478,2000
+teste 2021,chovendo nas últimas 3h,logistica,regime_kmeans,grupo,regime,0.26559,0.06922,6,0.22137,2000
+validação 2020,todas as horas,xgboost,sem_regime,variavel,chuva 1 h,0.14903,0.05569,8,-0.10124,8589
+validação 2020,todas as horas,xgboost,sem_regime,variavel,chuva 3 h,0.29289,0.10945,3,-0.16866,8589
+validação 2020,todas as horas,xgboost,sem_regime,variavel,chuva 6 h,0.20819,0.0778,6,-0.14041,8589
+validação 2020,todas as horas,xgboost,sem_regime,variavel,chuva 24 h,0.48359,0.18071,1,-0.25119,8589
+validação 2020,todas as horas,xgboost,sem_regime,variavel,pressão,0.07965,0.02976,10,-0.04058,8589
+validação 2020,todas as horas,xgboost,sem_regime,variavel,tendência da pressão,0.12789,0.04779,9,-0.0485,8589
+validação 2020,todas as horas,xgboost,sem_regime,variavel,temperatura,0.05722,0.02138,11,-0.03036,8589
+validação 2020,todas as horas,xgboost,sem_regime,variavel,ponto de orvalho,0.26601,0.0994,4,-0.11496,8589
+validação 2020,todas as horas,xgboost,sem_regime,variavel,déficit de orvalho,0.47837,0.17876,2,-0.34595,8589
+validação 2020,todas as horas,xgboost,sem_regime,variavel,umidade,0.18633,0.06963,7,-0.1254,8589
+validação 2020,todas as horas,xgboost,sem_regime,variavel,tendência da umidade,0.01211,0.00453,14,-0.00468,8589
+validação 2020,todas as horas,xgboost,sem_regime,variavel,radiação,0.02732,0.01021,13,-0.01054,8589
+validação 2020,todas as horas,xgboost,sem_regime,variavel,hora,0.0549,0.02051,12,-0.00401,8589
+validação 2020,todas as horas,xgboost,sem_regime,variavel,mês,0.25257,0.09438,5,-0.15508,8589
+validação 2020,todas as horas,xgboost,sem_regime,grupo,chuva recente (1 a 6 h),0.61355,0.24621,2,-0.41031,8589
+validação 2020,todas as horas,xgboost,sem_regime,grupo,chuva em 24 h,0.48359,0.19406,3,-0.25119,8589
+validação 2020,todas as horas,xgboost,sem_regime,grupo,pressão,0.17227,0.06913,5,-0.08908,8589
+validação 2020,todas as horas,xgboost,sem_regime,grupo,temperatura,0.05722,0.02296,6,-0.03036,8589
+validação 2020,todas as horas,xgboost,sem_regime,grupo,umidade,0.8305,0.33328,1,-0.591,8589
+validação 2020,todas as horas,xgboost,sem_regime,grupo,radiação,0.02732,0.01096,8,-0.01054,8589
+validação 2020,todas as horas,xgboost,sem_regime,grupo,hora do dia,0.0549,0.02203,7,-0.00401,8589
+validação 2020,todas as horas,xgboost,sem_regime,grupo,época do ano,0.25257,0.10136,4,-0.15508,8589
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,chuva 1 h,0.14024,0.05028,8,-0.14024,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,chuva 3 h,0.2989,0.10717,3,-0.2989,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,chuva 6 h,0.21943,0.07868,6,-0.20464,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,chuva 24 h,0.49737,0.17833,2,-0.34183,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,pressão,0.08579,0.03076,10,-0.04531,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,tendência da pressão,0.12781,0.04583,9,-0.04859,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,temperatura,0.05486,0.01967,11,-0.03457,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,ponto de orvalho,0.27681,0.09925,4,-0.15009,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,déficit de orvalho,0.53835,0.19303,1,-0.44702,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,umidade,0.19919,0.07142,7,-0.16159,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,tendência da umidade,0.01125,0.00404,14,-0.00472,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,radiação,0.02699,0.00968,13,-0.01166,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,hora,0.05245,0.01881,12,0.00081,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,mês,0.25957,0.09307,5,-0.17233,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,chuva recente (1 a 6 h),0.64767,0.24578,2,-0.64377,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,chuva em 24 h,0.49737,0.18874,3,-0.34183,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,pressão,0.17761,0.0674,5,-0.0939,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,temperatura,0.05486,0.02082,6,-0.03457,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,umidade,0.91864,0.34861,1,-0.76343,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,radiação,0.02699,0.01024,8,-0.01166,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,hora do dia,0.05245,0.01991,7,0.00081,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,época do ano,0.25957,0.0985,4,-0.17233,6605
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,chuva 1 h,0.17828,0.07751,6,0.02859,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,chuva 3 h,0.27289,0.11864,3,0.26492,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,chuva 6 h,0.17078,0.07425,7,0.0734,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,chuva 24 h,0.43773,0.19031,1,0.05056,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,pressão,0.05921,0.02574,12,-0.02487,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,tendência da pressão,0.12814,0.05571,9,-0.04819,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,temperatura,0.06508,0.02829,10,-0.01637,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,ponto de orvalho,0.23006,0.10002,4,0.00198,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,déficit de orvalho,0.27869,0.12117,2,-0.0095,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,umidade,0.14351,0.06239,8,-0.00489,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,tendência da umidade,0.01497,0.00651,14,-0.00453,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,radiação,0.02845,0.01237,13,-0.00681,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,hora,0.06304,0.02741,11,-0.02006,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,variavel,mês,0.22927,0.09968,5,-0.09762,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,grupo,chuva recente (1 a 6 h),0.49993,0.24809,2,0.3669,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,grupo,chuva em 24 h,0.43773,0.21723,3,0.05056,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,grupo,pressão,0.1545,0.07667,5,-0.07306,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,grupo,temperatura,0.06508,0.0323,6,-0.01637,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,grupo,umidade,0.53707,0.26653,1,-0.01694,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,grupo,radiação,0.02845,0.01412,8,-0.00681,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,grupo,hora do dia,0.06304,0.03128,7,-0.02006,1984
+validação 2020,chovendo nas últimas 3h,xgboost,sem_regime,grupo,época do ano,0.22927,0.11378,4,-0.09762,1984
+teste 2021,todas as horas,xgboost,sem_regime,variavel,chuva 1 h,0.14646,0.05711,8,-0.08514,6912
+teste 2021,todas as horas,xgboost,sem_regime,variavel,chuva 3 h,0.29745,0.11598,3,-0.13139,6912
+teste 2021,todas as horas,xgboost,sem_regime,variavel,chuva 6 h,0.20524,0.08002,5,-0.11528,6912
+teste 2021,todas as horas,xgboost,sem_regime,variavel,chuva 24 h,0.47992,0.18712,1,-0.18606,6912
+teste 2021,todas as horas,xgboost,sem_regime,variavel,pressão,0.08588,0.03348,10,-0.04154,6912
+teste 2021,todas as horas,xgboost,sem_regime,variavel,tendência da pressão,0.12185,0.04751,9,-0.05596,6912
+teste 2021,todas as horas,xgboost,sem_regime,variavel,temperatura,0.06786,0.02646,11,-0.03172,6912
+teste 2021,todas as horas,xgboost,sem_regime,variavel,ponto de orvalho,0.18236,0.0711,7,-0.00919,6912
+teste 2021,todas as horas,xgboost,sem_regime,variavel,déficit de orvalho,0.45685,0.17813,2,-0.20782,6912
+teste 2021,todas as horas,xgboost,sem_regime,variavel,umidade,0.19437,0.07578,6,-0.06378,6912
+teste 2021,todas as horas,xgboost,sem_regime,variavel,tendência da umidade,0.01202,0.00469,14,-0.00411,6912
+teste 2021,todas as horas,xgboost,sem_regime,variavel,radiação,0.02852,0.01112,13,-0.01099,6912
+teste 2021,todas as horas,xgboost,sem_regime,variavel,hora,0.05438,0.0212,12,-0.0026,6912
+teste 2021,todas as horas,xgboost,sem_regime,variavel,mês,0.23155,0.09028,4,-0.1205,6912
+teste 2021,todas as horas,xgboost,sem_regime,grupo,chuva recente (1 a 6 h),0.61089,0.25512,2,-0.33181,6912
+teste 2021,todas as horas,xgboost,sem_regime,grupo,chuva em 24 h,0.47992,0.20043,3,-0.18606,6912
+teste 2021,todas as horas,xgboost,sem_regime,grupo,pressão,0.16843,0.07034,5,-0.0975,6912
+teste 2021,todas as horas,xgboost,sem_regime,grupo,temperatura,0.06786,0.02834,6,-0.03172,6912
+teste 2021,todas as horas,xgboost,sem_regime,grupo,umidade,0.75294,0.31445,1,-0.28491,6912
+teste 2021,todas as horas,xgboost,sem_regime,grupo,radiação,0.02852,0.01191,8,-0.01099,6912
+teste 2021,todas as horas,xgboost,sem_regime,grupo,hora do dia,0.05438,0.02271,7,-0.0026,6912
+teste 2021,todas as horas,xgboost,sem_regime,grupo,época do ano,0.23155,0.0967,4,-0.1205,6912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,chuva 1 h,0.13577,0.05137,8,-0.13577,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,chuva 3 h,0.29991,0.11348,3,-0.29991,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,chuva 6 h,0.21468,0.08123,5,-0.19778,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,chuva 24 h,0.49242,0.18633,2,-0.3092,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,pressão,0.08974,0.03396,10,-0.04484,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,tendência da pressão,0.1178,0.04458,9,-0.05504,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,temperatura,0.06597,0.02496,11,-0.03992,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,ponto de orvalho,0.18367,0.0695,7,-0.05468,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,déficit de orvalho,0.50869,0.19248,1,-0.33803,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,umidade,0.20254,0.07664,6,-0.11913,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,tendência da umidade,0.01102,0.00417,14,-0.00408,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,radiação,0.02697,0.0102,13,-0.01142,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,hora,0.05202,0.01968,12,0.00134,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,variavel,mês,0.24159,0.09141,4,-0.14246,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,chuva recente (1 a 6 h),0.63884,0.25639,2,-0.63347,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,chuva em 24 h,0.49242,0.19763,3,-0.3092,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,pressão,0.16944,0.068,5,-0.09988,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,temperatura,0.06597,0.02648,6,-0.03992,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,umidade,0.80443,0.32285,1,-0.51592,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,radiação,0.02697,0.01082,8,-0.01142,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,hora do dia,0.05202,0.02088,7,0.00134,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,sem_regime,grupo,época do ano,0.24159,0.09696,4,-0.14246,4912
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,chuva 1 h,0.17271,0.07278,8,0.03921,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,chuva 3 h,0.2914,0.1228,3,0.28252,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,chuva 6 h,0.18205,0.07672,5,0.08735,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,chuva 24 h,0.44921,0.1893,1,0.11636,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,pressão,0.07639,0.03219,10,-0.03344,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,tendência da pressão,0.13179,0.05554,9,-0.05822,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,temperatura,0.0725,0.03055,11,-0.01157,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,ponto de orvalho,0.17915,0.0755,6,0.10253,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,déficit de orvalho,0.32953,0.13887,2,0.11199,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,umidade,0.1743,0.07345,7,0.07215,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,tendência da umidade,0.01449,0.00611,14,-0.0042,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,radiação,0.03235,0.01363,13,-0.00994,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,hora,0.06019,0.02537,12,-0.01228,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,variavel,mês,0.20691,0.08719,4,-0.06657,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,grupo,chuva recente (1 a 6 h),0.54226,0.25153,2,0.40907,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,grupo,chuva em 24 h,0.44921,0.20837,3,0.11636,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,grupo,pressão,0.16596,0.07698,5,-0.09166,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,grupo,temperatura,0.0725,0.03363,6,-0.01157,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,grupo,umidade,0.62646,0.29059,1,0.28247,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,grupo,radiação,0.03235,0.01501,8,-0.00994,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,grupo,hora do dia,0.06019,0.02792,7,-0.01228,2000
+teste 2021,chovendo nas últimas 3h,xgboost,sem_regime,grupo,época do ano,0.20691,0.09598,4,-0.06657,2000
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,chuva 1 h,0.14551,0.05865,8,-0.09713,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,chuva 3 h,0.25994,0.10477,4,-0.14402,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,chuva 6 h,0.19088,0.07693,7,-0.11692,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,chuva 24 h,0.48238,0.19442,1,-0.24276,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,pressão,0.03849,0.01551,11,-0.01472,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,tendência da pressão,0.09849,0.03969,9,-0.03347,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,temperatura,0.03345,0.01348,12,-0.01203,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,ponto de orvalho,0.26132,0.10532,3,-0.09784,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,déficit de orvalho,0.44961,0.18121,2,-0.33207,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,umidade,0.20186,0.08136,6,-0.13212,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,tendência da umidade,0.0043,0.00173,15,-0.00133,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,radiação,0.01992,0.00803,13,-0.01133,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,hora,0.0425,0.01713,10,-0.00048,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,mês,0.23784,0.09586,5,-0.13943,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,variavel,regime,0.01466,0.00591,14,-0.01065,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,grupo,chuva recente (1 a 6 h),0.56454,0.24407,2,-0.35807,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,grupo,chuva em 24 h,0.48238,0.20855,3,-0.24276,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,grupo,pressão,0.11572,0.05003,5,-0.0482,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,grupo,temperatura,0.03345,0.01446,7,-0.01203,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,grupo,umidade,0.80202,0.34674,1,-0.56338,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,grupo,radiação,0.01992,0.00861,8,-0.01133,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,grupo,hora do dia,0.0425,0.01837,6,-0.00048,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,grupo,época do ano,0.23784,0.10283,4,-0.13943,8589
+validação 2020,todas as horas,xgboost,regime_kmeans,grupo,regime,0.01466,0.00634,9,-0.01065,8589
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 1 h,0.13726,0.05303,8,-0.13726,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 3 h,0.26116,0.10089,4,-0.26116,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 6 h,0.19531,0.07545,7,-0.17975,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 24 h,0.4948,0.19115,2,-0.33229,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,pressão,0.04159,0.01607,11,-0.01634,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,tendência da pressão,0.0977,0.03775,9,-0.03364,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,temperatura,0.03221,0.01244,12,-0.01426,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,ponto de orvalho,0.2718,0.105,3,-0.13334,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,déficit de orvalho,0.50887,0.19659,1,-0.42925,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,umidade,0.2168,0.08375,6,-0.17431,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,tendência da umidade,0.00418,0.00162,15,-0.00143,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,radiação,0.02088,0.00807,13,-0.01293,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,hora,0.04213,0.01628,10,0.00336,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,mês,0.24658,0.09526,5,-0.15893,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,regime,0.01723,0.00666,14,-0.01369,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,chuva recente (1 a 6 h),0.58227,0.23839,2,-0.57817,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,chuva em 24 h,0.4948,0.20258,3,-0.33229,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,pressão,0.11702,0.04791,5,-0.04998,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,temperatura,0.03221,0.01319,7,-0.01426,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,umidade,0.88938,0.36413,1,-0.73833,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,radiação,0.02088,0.00855,8,-0.01293,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,hora do dia,0.04213,0.01725,6,0.00336,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,época do ano,0.24658,0.10095,4,-0.15893,6605
+validação 2020,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,regime,0.01723,0.00705,9,-0.01369,6605
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 1 h,0.17299,0.08146,7,0.03643,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 3 h,0.25587,0.12048,2,0.24599,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 6 h,0.17613,0.08293,6,0.09226,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 24 h,0.44103,0.20767,1,0.05532,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,pressão,0.02816,0.01326,12,-0.00934,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,tendência da pressão,0.1011,0.0476,9,-0.03293,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,temperatura,0.0376,0.0177,11,-0.00461,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,ponto de orvalho,0.22643,0.10662,4,0.02032,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,déficit de orvalho,0.25233,0.11881,3,-0.00856,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,umidade,0.15212,0.07163,8,0.00831,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,tendência da umidade,0.00468,0.0022,15,-0.00102,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,radiação,0.01672,0.00787,13,-0.00601,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,hora,0.04371,0.02058,10,-0.01327,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,mês,0.20877,0.0983,5,-0.07453,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,regime,0.0061,0.00287,14,-0.00054,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,chuva recente (1 a 6 h),0.50549,0.26859,2,0.37468,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,chuva em 24 h,0.44103,0.23434,3,0.05532,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,pressão,0.11142,0.0592,5,-0.04227,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,temperatura,0.0376,0.01998,7,-0.00461,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,umidade,0.51119,0.27161,1,0.01905,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,radiação,0.01672,0.00888,8,-0.00601,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,hora do dia,0.04371,0.02323,6,-0.01327,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,época do ano,0.20877,0.11093,4,-0.07453,1984
+validação 2020,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,regime,0.0061,0.00324,9,-0.00054,1984
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,chuva 1 h,0.14436,0.06091,8,-0.08021,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,chuva 3 h,0.26966,0.11377,3,-0.10671,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,chuva 6 h,0.19043,0.08035,6,-0.09055,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,chuva 24 h,0.48712,0.20553,1,-0.18747,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,pressão,0.04207,0.01775,11,-0.01376,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,tendência da pressão,0.09607,0.04053,9,-0.03967,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,temperatura,0.03905,0.01648,12,-0.01429,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,ponto de orvalho,0.18049,0.07615,7,0.00317,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,déficit de orvalho,0.41806,0.17639,2,-0.20928,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,umidade,0.20887,0.08813,5,-0.06856,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,tendência da umidade,0.00438,0.00185,15,-0.00107,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,radiação,0.02112,0.00891,13,-0.01153,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,hora,0.04303,0.01816,10,0.00075,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,mês,0.21312,0.08992,4,-0.10179,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,variavel,regime,0.01228,0.00518,14,-0.00797,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,grupo,chuva recente (1 a 6 h),0.57054,0.25691,2,-0.27747,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,grupo,chuva em 24 h,0.48712,0.21935,3,-0.18747,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,grupo,pressão,0.11434,0.05149,5,-0.05343,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,grupo,temperatura,0.03905,0.01758,7,-0.01429,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,grupo,umidade,0.72016,0.32428,1,-0.27573,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,grupo,radiação,0.02112,0.00951,8,-0.01153,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,grupo,hora do dia,0.04303,0.01938,6,0.00075,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,grupo,época do ano,0.21312,0.09597,4,-0.10179,6912
+teste 2021,todas as horas,xgboost,regime_kmeans,grupo,regime,0.01228,0.00553,9,-0.00797,6912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 1 h,0.13299,0.05462,8,-0.13299,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 3 h,0.2623,0.10773,3,-0.2623,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 6 h,0.19089,0.0784,6,-0.17302,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 24 h,0.49928,0.20505,1,-0.31151,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,pressão,0.04331,0.01779,10,-0.01594,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,tendência da pressão,0.09258,0.03802,9,-0.03963,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,temperatura,0.0376,0.01544,12,-0.01879,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,ponto de orvalho,0.18151,0.07455,7,-0.03993,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,déficit de orvalho,0.47072,0.19332,2,-0.3309,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,umidade,0.21795,0.08951,5,-0.13136,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,tendência da umidade,0.00425,0.00174,15,-0.00127,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,radiação,0.02114,0.00868,13,-0.01241,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,hora,0.04255,0.01747,11,0.00413,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,mês,0.22219,0.09125,4,-0.12233,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,variavel,regime,0.01563,0.00642,14,-0.01166,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,chuva recente (1 a 6 h),0.57385,0.24999,2,-0.56831,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,chuva em 24 h,0.49928,0.21751,3,-0.31151,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,pressão,0.11244,0.04899,5,-0.05557,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,temperatura,0.0376,0.01638,7,-0.01879,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,umidade,0.7708,0.33579,1,-0.50346,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,radiação,0.02114,0.00921,8,-0.01241,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,hora do dia,0.04255,0.01854,6,0.00413,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,época do ano,0.22219,0.09679,4,-0.12233,4912
+teste 2021,sem chuva nas últimas 3h,xgboost,regime_kmeans,grupo,regime,0.01563,0.00681,9,-0.01166,4912
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 1 h,0.17229,0.07792,8,0.0494,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 3 h,0.28773,0.13013,3,0.27543,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 6 h,0.18931,0.08562,5,0.112,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,chuva 24 h,0.45725,0.2068,1,0.11718,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,pressão,0.03903,0.01765,12,-0.00839,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,tendência da pressão,0.10463,0.04732,9,-0.03977,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,temperatura,0.04262,0.01928,11,-0.00326,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,ponto de orvalho,0.17799,0.0805,7,0.10903,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,déficit de orvalho,0.28872,0.13058,2,0.08942,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,umidade,0.18657,0.08438,6,0.0857,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,tendência da umidade,0.0047,0.00212,14,-0.00057,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,radiação,0.02107,0.00953,13,-0.00937,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,hora,0.04423,0.02001,10,-0.00754,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,mês,0.19083,0.08631,4,-0.05134,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,variavel,regime,0.00406,0.00184,15,0.00109,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,chuva recente (1 a 6 h),0.56241,0.27606,2,0.43684,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,chuva em 24 h,0.45725,0.22444,3,0.11718,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,pressão,0.119,0.05841,5,-0.04816,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,temperatura,0.04262,0.02092,7,-0.00326,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,umidade,0.59578,0.29244,1,0.28357,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,radiação,0.02107,0.01034,8,-0.00937,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,hora do dia,0.04423,0.02171,6,-0.00754,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,época do ano,0.19083,0.09367,4,-0.05134,2000
+teste 2021,chovendo nas últimas 3h,xgboost,regime_kmeans,grupo,regime,0.00406,0.00199,9,0.00109,2000
