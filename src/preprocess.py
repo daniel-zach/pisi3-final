@@ -13,8 +13,8 @@ Uso: python -m src.preprocess
 import numpy as np
 import pandas as pd
 
-from src.config import (MIN_COVERAGE, PE_FEATURES_PARQUET, PE_RAW_PARQUET,
-                        PROCESSED_DIR, RECIFE, REGIAO_POR_ESTACAO, REPORTS_DIR,
+from src.config import (MIN_COVERAGE, MUDANCAS_DE_LOCAL, PE_FEATURES_PARQUET,
+                        PE_RAW_PARQUET, PROCESSED_DIR, RECIFE, REGIAO_POR_ESTACAO, REPORTS_DIR,
                         TARGET_HORIZON_H, TARGET_THRESHOLD_MM, TRAIN_YEARS,
                         VAL_YEARS)
 from src.pluviometro import apagar_chuva_suspeita, periodos_suspeitos
@@ -74,7 +74,7 @@ def por_estacao(df: pd.DataFrame) -> pd.DataFrame:
     # Somas passadas exigem todas as horas da janela
     df["precip_3h"] = p.rolling(3, min_periods=3).sum()
     df["precip_6h"] = p.rolling(6, min_periods=6).sum()
-    df["precip_24h"] = p.rolling(24, min_periods=20).sum() * 24 / p.rolling(24, min_periods=20).count()
+    df["precip_24h"] = p.rolling(24, min_periods=24).sum()
     df["pressao_tend_3h"] = df["pressao_mb"] - df["pressao_mb"].shift(3)
     df["umid_tend_3h"] = df["umid_pct"] - df["umid_pct"].shift(3)
     # Alvo: soma de t+1..t+3, só quando as três horas foram medidas
@@ -107,18 +107,28 @@ def derivadas_gerais(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def local_da_estacao(df: pd.DataFrame) -> pd.Series:
+    # Uma estação que mudou de lugar conta como dois locais, um antes e um depois
+    local = df["codigo"].copy()
+    for cod, data in MUDANCAS_DE_LOCAL.items():
+        antes = (df["codigo"] == cod) & (df["datahora_utc"] < pd.Timestamp(data, tz="UTC"))
+        local[antes] = f"{cod} (antes de {data})"
+    return local
+
+
 def anomalia_pressao(df: pd.DataFrame) -> pd.DataFrame:
-    """Pressão menos a média da estação no treino (2018-19). A altitude muda a
-    pressão absoluta de uma estação para outra; a anomalia é comparável."""
+    """Pressão menos a média do local no treino (2018-19). A altitude muda a
+    pressão absoluta de um local para outro; a anomalia é comparável."""
+    local = local_da_estacao(df)
     treino = df["ano"].isin(TRAIN_YEARS)
-    media = df[treino].groupby("codigo")["pressao_mb"].mean()
-    # Estação sem dado de pressão no treino: usa a média do primeiro ano disponível
-    sem = set(df["codigo"].unique()) - set(media.dropna().index)
-    for cod in sem:
-        g = df[(df["codigo"] == cod) & df["pressao_mb"].notna()]
+    media = df[treino].groupby(local[treino])["pressao_mb"].mean()
+    # Local sem dado de pressão no treino: usa a média do primeiro ano disponível
+    sem = set(local.unique()) - set(media.dropna().index)
+    for nome in sem:
+        g = df[(local == nome) & df["pressao_mb"].notna()]
         if len(g):
-            media[cod] = g[g["ano"] == g["ano"].min()]["pressao_mb"].mean()
-    df["pressao_anom"] = df["pressao_mb"] - df["codigo"].map(media)
+            media[nome] = g[g["ano"] == g["ano"].min()]["pressao_mb"].mean()
+    df["pressao_anom"] = df["pressao_mb"] - local.map(media)
     return df
 
 

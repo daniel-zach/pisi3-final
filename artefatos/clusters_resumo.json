@@ -3,9 +3,9 @@
   "k": 3,
   "gmm_covariancia": "full",
   "componentes_pca": 4,
-  "variancia_explicada": 0.9028,
-  "ari_treino": 0.7591,
-  "nmi_treino": 0.6865,
-  "concordancia_treino": 0.9229,
-  "linhas": 32424
+  "variancia_explicada": 0.9027,
+  "ari_treino": 0.7527,
+  "nmi_treino": 0.6815,
+  "concordancia_treino": 0.9207,
+  "linhas": 31872
 }

@@ -25,7 +25,8 @@ src/config.py       caminhos, estações, regiões e parâmetros
 src/extract_pe.py   extração de PE
 src/preprocess.py   limpeza, variáveis e alvo
 src/pluviometro.py  verificação de falha do pluviômetro
-src/avaliacao.py    episódios, bootstrap por blocos de dias e subgrupos
+src/avaliacao.py    episódios, bootstrap por blocos de dias, subgrupos e
+                    avaliação por estação ou região
 src/clustering.py   PCA + K-Means e GMM no Recife
 ```
 
@@ -38,7 +39,7 @@ pip install -r requirements.txt
 # Coloque 2018.csv ... 2024.csv do INMET em original-dataset/
 python -m src.extract_pe        # ~30 s
 python -m src.preprocess        # ~10 s
-python -m src.avaliacao         # ~1 s  (subgrupos com episódios suficientes)
+python -m src.avaliacao         # ~3 s  (subgrupos e composição das regiões)
 python -m src.clustering        # ~1,5 min
 ```
 
@@ -51,11 +52,14 @@ python -m src.clustering        # ~1,5 min
   janelas olhem horas reais.
 - **Alvo**: `alvo = 1` se a chuva somada em t+1, t+2 e t+3 for >= 10 mm. Só
   entram horas com as três medições futuras presentes.
-- **Variáveis** (só informação até t): chuva na hora, em 3 h, 6 h e 24 h;
+- **Variáveis** (só informação até t): chuva na hora, em 3 h, 6 h e 24 h (as
+  somas exigem todas as horas da janela);
   anomalia de pressão (pressão menos a média da estação em 2018-19, para
   comparar estações de altitudes diferentes) e sua tendência em 3 h;
   temperatura, ponto de orvalho, déficit de orvalho, umidade e sua tendência;
   radiação; hora e mês cíclicos.
+- **Mudança de local**: a estação de Caruaru foi transferida em 2018 (cerca de
+  300 m mais alta), então a anomalia de pressão usa uma média para cada local.
 - **Vento fora dos modelos**: o anemômetro do Recife ficou sem dados de
   set/2019 a nov/2020 (90% de 2020 vazio). As colunas de vento ficam no
   parquet, mas não entram no PCA, nos clusters nem nos classificadores.
@@ -68,3 +72,6 @@ python -m src.clustering        # ~1,5 min
   descartadas (`reports/cobertura_estacao_ano.csv`).
 - **Divisão temporal**: treino 2018-19, validação 2020, teste 2021 (Recife) ou
   2021-2024 (demais estações). Recife não tem dados depois de 12/11/2021.
+- **Regiões**: as estações que formam cada região mudam de ano para ano
+  (`reports/composicao_regioes.csv`), então os resultados regionais devem ser
+  lidos junto com os resultados por estação.

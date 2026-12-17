@@ -43,14 +43,19 @@ REGIAO_POR_ESTACAO = {
     "A370": "Sertão",         # Salgueiro
 }
 
-# Coordenadas aproximadas das estações (os CSVs trazem lat/lon truncadas).
-# Servem só para mapas no dashboard.
+# Coordenadas das estações no INMET (os CSVs trazem lat/lon truncadas).
+# Usadas nos mapas e para achar as estações vizinhas.
 COORDENADAS = {
-    "A301": (-8.06, -34.96), "A357": (-8.67, -35.57), "A322": (-8.91, -36.49),
-    "A341": (-8.24, -35.99), "A328": (-7.84, -35.80), "A309": (-8.43, -37.06),
-    "A349": (-8.51, -37.71), "A350": (-7.95, -38.30), "A329": (-8.50, -39.32),
-    "A351": (-8.60, -38.58), "A307": (-9.39, -40.52), "A366": (-7.89, -40.10),
-    "A370": (-8.06, -39.10),
+    "A301": (-8.0593, -34.9592), "A357": (-8.6667, -35.5681), "A322": (-8.9108, -36.4933),
+    "A341": (-8.3653, -36.0283), "A328": (-7.8397, -35.8011), "A309": (-8.4336, -37.0556),
+    "A349": (-8.5094, -37.7117), "A350": (-7.9542, -38.2950), "A329": (-8.5039, -39.3153),
+    "A351": (-8.5989, -38.5842), "A307": (-9.3883, -40.5233), "A366": (-7.8858, -40.1028),
+    "A370": (-8.0581, -39.0961),
+}
+
+# Estações que mudaram de lugar: data (UTC) da primeira medição no local novo.
+MUDANCAS_DE_LOCAL = {
+    "A341": "2018-07-19",
 }
 
 # Modelos treinados (gerados pelos scripts, não versionados)

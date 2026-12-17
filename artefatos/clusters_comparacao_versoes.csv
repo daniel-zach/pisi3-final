@@ -1,4 +1,4 @@
 versao,variaveis,componentes_pca,k,silhueta_kmeans,davies_bouldin,estabilidade_kmeans,gmm_covariancia,ari_kmeans_gmm,gmm_confianca_mediana,cramer_periodo_dia,cramer_epoca,taxa_evento_min_treino,taxa_evento_max_treino
-original,12,6,3,0.3239,1.1654,0.9945,full,0.4474,0.9993,0.4962,0.2051,0.0017,0.0768
-anomalias,8,5,3,0.2083,1.5923,0.9804,full,0.1651,0.957,0.1938,0.0804,0.0008,0.0338
-anomalias_sem_radiacao,7,4,3,0.222,1.4845,0.9812,full,0.7591,0.8269,0.1667,0.0939,0.0008,0.0301
+original,12,6,3,0.3273,1.1659,0.9964,full,0.1341,0.998,0.496,0.2074,0.0014,0.0762
+anomalias,8,5,3,0.2088,1.5934,0.9846,full,0.1667,0.9558,0.1937,0.0816,0.0008,0.0329
+anomalias_sem_radiacao,7,4,3,0.2231,1.4874,0.9845,full,0.7527,0.8254,0.1673,0.0927,0.0008,0.0298
