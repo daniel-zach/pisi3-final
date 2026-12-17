@@ -28,6 +28,8 @@ src/pluviometro.py  verificação de falha do pluviômetro
 src/avaliacao.py    episódios, bootstrap por blocos de dias, subgrupos e
                     avaliação por estação ou região
 src/clustering.py   PCA + K-Means e GMM no Recife
+src/eda.py          análise exploratória dos regimes e dos outliers
+src/figuras.py      figuras Plotly (usadas no dashboard; HTML em reports/figuras/)
 ```
 
 ## Como reproduzir
@@ -41,6 +43,8 @@ python -m src.extract_pe        # ~30 s
 python -m src.preprocess        # ~10 s
 python -m src.avaliacao         # ~3 s  (subgrupos e composição das regiões)
 python -m src.clustering        # ~1,5 min
+python -m src.eda               # ~40 s
+python -m src.figuras           # ~5 s  (HTML em reports/figuras/, fora do git)
 ```
 
 ## Dados e decisões do pré-processamento
@@ -75,3 +79,24 @@ python -m src.clustering        # ~1,5 min
 - **Regiões**: as estações que formam cada região mudam de ano para ano
   (`reports/composicao_regioes.csv`), então os resultados regionais devem ser
   lidos junto com os resultados por estação.
+
+## Análise exploratória e outliers
+- **Outliers de uma variável**: limites de 3 IQR calculados no treino, no valor
+  medido e no desvio da média de hora e mês. No valor medido quase nada passa do
+  limite; no desvio aparecem as horas de chuva.
+- **Picos isolados** (valor que foge dos dois vizinhos): 1 em 33 mil horas.
+  Os dados do INMET já chegam sem erros grosseiros.
+- **Outliers multivariados**: Mahalanobis, GMM e Isolation Forest no espaço do
+  PCA, com limite no 1% mais extremo do treino; outlier = apontado por pelo menos
+  dois métodos. Nas 7 variáveis a covariância é singular (déficit = temperatura -
+  orvalho), por isso a distância é calculada no PCA.
+- **Extremos de pressão são tempo real**: a pressão diária do Recife acompanha a
+  das outras estações (correlação 0,95; com Palmares, 0,99).
+- **Deriva do sensor de umidade em 2021**: a partir de 14/05/2021 a umidade do
+  Recife passa do teto de 95% que nunca tinha passado em 2018-2020 (chega a 100%
+  em dias sem chuva) e fica de 5 a 7 pontos acima do normal, enquanto as outras
+  estações não sobem. Na mesma época do ano, o regime úmido vai de 11% para 25%
+  das horas sem a chuva forte aumentar (`artefatos/eda_deriva_comparacao.csv`).
+- **Sensibilidade**: tirar do treino até 1% das horas mais raras não muda os
+  regimes (ARI >= 0,96); tirar 2% ou mais desloca a fronteira entre os regimes 1
+  e 2 (ARI ~0,45). O regime úmido é a cauda de um contínuo.

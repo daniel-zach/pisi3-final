@@ -1,0 +1,4 @@
+divisao,mahalanobis_fora,gmm_fora,isolation_forest_fora,outlier
+teste,0.0324,0.0343,0.0279,0.0299
+treino,0.01,0.01,0.01,0.0092
+validacao,0.012,0.0158,0.0099,0.0113

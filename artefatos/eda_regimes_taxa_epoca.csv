@@ -1,0 +1,7 @@
+regime,epoca,horas,horas_evento,episodios,taxa,ic_inf,ic_sup
+0,chuvosa (mar-ago),2301,3,3,0.0013,0.0,0.0029
+0,seca (set-fev),2633,1,1,0.0004,0.0,0.0012
+1,chuvosa (mar-ago),5411,153,52,0.0283,0.0197,0.0371
+1,seca (set-fev),4245,8,3,0.0019,0.0,0.0043
+2,chuvosa (mar-ago),830,42,21,0.0506,0.028,0.0779
+2,seca (set-fev),951,11,7,0.0116,0.0036,0.0216

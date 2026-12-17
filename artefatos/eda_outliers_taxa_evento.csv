@@ -1,0 +1,7 @@
+grupo,divisao,horas,horas_evento,episodios,taxa,ic_inf,ic_sup
+demais,teste,6705,126,32,0.0188,0.0107,0.0285
+demais,treino,16220,216,62,0.0133,0.0097,0.0175
+demais,validacao,8492,101,30,0.0119,0.0072,0.0173
+outlier,teste,207,12,9,0.058,0.0226,0.0977
+outlier,treino,151,2,2,0.0132,0.0,0.0318
+outlier,validacao,97,3,2,0.0309,0.0,0.0722

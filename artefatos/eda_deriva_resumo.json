@@ -1,0 +1,7 @@
+{
+  "teto_umidade_2018_2020": 95.0,
+  "inicio_deriva": "2021-05-14",
+  "pct_horas_acima_teto_apos": 0.2338,
+  "corr_pressao_diaria_recife_vs_media_outras": 0.95,
+  "corr_pressao_diaria_recife_vs_palmares": 0.995
+}

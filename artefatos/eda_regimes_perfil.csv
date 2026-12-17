@@ -1,0 +1,4 @@
+regime,horas,pct_horas,pressao_anom_desvio,pressao_tend_3h_desvio,temp_c_desvio,orvalho_c_desvio,deficit_orvalho_desvio,umid_pct_desvio,umid_tend_3h_desvio,pressao_anom,pressao_tend_3h,temp_c,orvalho_c,deficit_orvalho,umid_pct,umid_tend_3h,radiacao_kjm2,precip_3h,chuva_prox_3h,pct_chovendo_3h
+0,4934,0.3014,-0.1116,-0.0591,0.9573,-0.649,1.6064,-7.0474,-3.3203,-0.109,-0.1096,27.5084,20.6587,6.8497,67.0101,-4.8695,1338.7694,0.0269,0.1009,0.0505
+1,9656,0.5898,-0.0079,0.0089,-0.1294,0.1979,-0.3273,1.4071,0.5771,0.0047,0.0126,25.1312,21.4211,3.7101,80.9073,1.7705,691.5772,0.6436,0.7396,0.2781
+2,1781,0.1088,0.3521,0.1153,-1.9505,0.725,-2.6755,11.8948,6.0696,0.3641,0.1483,25.0946,22.1755,2.9191,84.3077,2.8709,989.6538,2.2423,1.5052,0.5884

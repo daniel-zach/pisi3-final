@@ -12,3 +12,6 @@ venv/
 # IDE / sistema
 .idea/
 .vscode/
+
+# Figuras em HTML geradas por src.figuras (o dashboard monta as mesmas a partir de artefatos/)
+reports/figuras/

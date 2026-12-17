@@ -1,0 +1,15 @@
+variavel,escala,limite_inf,limite_sup,pct_teste,pct_treino,pct_validacao,taxa_evento_fora
+pressao_anom,bruto,-10.8761,10.8239,0.0,0.0,0.0,
+pressao_anom,desvio,-5.323,5.378,0.0,0.0,0.0,
+pressao_tend_3h,bruto,-7.7,7.7,0.0,0.0,0.0,
+pressao_tend_3h,desvio,-1.6065,1.6,0.0,0.0002,0.0006,0.375
+temp_c,bruto,11.1,40.5,0.0,0.0,0.0,
+temp_c,desvio,-5.1116,5.2255,0.0022,0.0015,0.0008,0.1064
+orvalho_c,bruto,14.6,27.9,0.0,0.0,0.0,
+orvalho_c,desvio,-4.4865,4.5169,0.0014,0.0005,0.0005,0.0455
+deficit_orvalho,bruto,-12.9,21.4,0.0,0.0,0.0,
+deficit_orvalho,desvio,-5.4668,5.6518,0.0142,0.004,0.0044,0.0896
+umid_pct,bruto,-2.0,159.0,0.0,0.0,0.0,
+umid_pct,desvio,-25.6811,24.8317,0.0149,0.0034,0.0026,0.1105
+umid_tend_3h,bruto,-30.0,33.0,0.0171,0.01,0.0121,0.0
+umid_tend_3h,desvio,-19.7833,19.8833,0.0124,0.0042,0.0068,0.0094

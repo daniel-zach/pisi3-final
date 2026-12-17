@@ -1,0 +1,19 @@
+regime,divisao,chovia_3h,horas,horas_evento,episodios,taxa,ic_inf,ic_sup
+0,teste,com chuva nas 3 h anteriores,78,1,1,0.0128,0.0,0.0435
+0,teste,sem chuva nas 3 h anteriores,1691,2,1,0.0012,0.0,0.0036
+0,treino,com chuva nas 3 h anteriores,249,0,0,0.0,0.0,0.0
+0,treino,sem chuva nas 3 h anteriores,4685,4,4,0.0009,0.0002,0.0019
+0,validacao,com chuva nas 3 h anteriores,160,1,1,0.0062,0.0,0.02
+0,validacao,sem chuva nas 3 h anteriores,2757,3,2,0.0011,0.0,0.0031
+1,teste,com chuva nas 3 h anteriores,1094,61,22,0.0558,0.0294,0.0877
+1,teste,sem chuva nas 3 h anteriores,2733,22,14,0.008,0.0038,0.0129
+1,treino,com chuva nas 3 h anteriores,2685,128,48,0.0477,0.0337,0.0636
+1,treino,sem chuva nas 3 h anteriores,6971,33,20,0.0047,0.0026,0.0075
+1,validacao,com chuva nas 3 h anteriores,1347,50,22,0.0371,0.0209,0.0554
+1,validacao,sem chuva nas 3 h anteriores,3550,19,9,0.0054,0.002,0.0094
+2,teste,com chuva nas 3 h anteriores,828,50,17,0.0604,0.0308,0.0941
+2,teste,sem chuva nas 3 h anteriores,488,2,2,0.0041,0.0,0.0109
+2,treino,com chuva nas 3 h anteriores,1048,48,26,0.0458,0.0273,0.0689
+2,treino,sem chuva nas 3 h anteriores,733,5,3,0.0068,0.0,0.0175
+2,validacao,com chuva nas 3 h anteriores,477,28,11,0.0587,0.0243,0.097
+2,validacao,sem chuva nas 3 h anteriores,298,3,2,0.0101,0.0,0.0276

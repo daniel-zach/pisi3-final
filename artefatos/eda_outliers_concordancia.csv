@@ -1,0 +1,4 @@
+metodo_a,metodo_b,jaccard,spearman
+mahalanobis,gmm,0.4855,0.9734
+mahalanobis,isolation_forest,0.481,0.9951
+gmm,isolation_forest,0.4418,0.9809
