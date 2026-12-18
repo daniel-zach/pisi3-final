@@ -4,7 +4,7 @@
 
 - **Base de dados:** [Dados meteorológicos INMET 2018–2024 (Kaggle)](https://www.kaggle.com/datasets/gnomows/dados-metereologicos-2018-2024-inmet)
 - **Dashboard (deploy):** [chuva-forte-pisi3 no Plotly Cloud](https://8213c8a6-22b6-46d6-8d8f-813ec0897d60.plotly.app/)
-- **Artigo:** <!-- texto e o link do artigo -->
+- **Artigo:** [Artigo PISI3 Final (PDF)](docs/artigo-pisi3-final.pdf)
 
 ## Resumo
 
@@ -120,7 +120,6 @@ src/                pipeline: extração, pré-processamento, clusterização,
 paginas/            páginas do dashboard (Pesquisa) e a página Explorar (abas)
 assets/             estilo do dashboard
 app.py              dashboard em Plotly Dash
-docs/metodologia.md decisões e detalhes de cada etapa
 ```
 
 ## Como reproduzir
