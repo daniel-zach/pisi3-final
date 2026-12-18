@@ -1,0 +1,29 @@
+modelo,params,pr_auc_validacao,roc_auc_validacao,segundos,arvores_mediana,escolhido
+pe__logistica,"{""alpha"": 1000}",0.128,0.8927,0.3,,True
+pe__logistica,"{""alpha"": 100}",0.1264,0.8928,0.3,,False
+pe__logistica,"{""alpha"": 10}",0.1261,0.8927,0.3,,False
+pe__logistica,"{""alpha"": 1}",0.1261,0.8927,0.3,,False
+pe__logistica,"{""alpha"": 0.1}",0.1262,0.8927,0.3,,False
+pe__xgboost,"{""max_depth"": 2, ""min_child_weight"": 1}",0.1364,0.8723,14.9,18.0,False
+pe__xgboost,"{""max_depth"": 2, ""min_child_weight"": 5}",0.1324,0.8593,13.5,18.0,False
+pe__xgboost,"{""max_depth"": 3, ""min_child_weight"": 1}",0.1499,0.8823,15.3,19.0,False
+pe__xgboost,"{""max_depth"": 3, ""min_child_weight"": 5}",0.1571,0.8765,14.6,18.0,True
+pe__xgboost,"{""max_depth"": 4, ""min_child_weight"": 1}",0.155,0.8909,17.4,25.0,False
+pe__xgboost,"{""max_depth"": 4, ""min_child_weight"": 5}",0.1549,0.8912,17.0,24.0,False
+pe_sem_umidade__logistica,"{""alpha"": 1000}",0.1137,0.8715,0.2,,True
+pe_sem_umidade__logistica,"{""alpha"": 100}",0.1137,0.8713,0.2,,False
+pe_sem_umidade__logistica,"{""alpha"": 10}",0.1136,0.8712,0.2,,False
+pe_sem_umidade__logistica,"{""alpha"": 1}",0.1136,0.8712,0.2,,False
+pe_sem_umidade__logistica,"{""alpha"": 0.1}",0.1136,0.8712,0.2,,False
+pe_sem_umidade__xgboost,"{""max_depth"": 2, ""min_child_weight"": 1}",0.1237,0.8682,20.2,19.0,False
+pe_sem_umidade__xgboost,"{""max_depth"": 2, ""min_child_weight"": 5}",0.1243,0.8646,17.6,18.0,False
+pe_sem_umidade__xgboost,"{""max_depth"": 3, ""min_child_weight"": 1}",0.1338,0.8755,19.7,22.0,False
+pe_sem_umidade__xgboost,"{""max_depth"": 3, ""min_child_weight"": 5}",0.1345,0.875,18.7,18.0,False
+pe_sem_umidade__xgboost,"{""max_depth"": 4, ""min_child_weight"": 1}",0.1362,0.88,20.7,18.0,False
+pe_sem_umidade__xgboost,"{""max_depth"": 4, ""min_child_weight"": 5}",0.1369,0.8824,20.6,32.0,True
+pe_ampliado__xgboost,"{""max_depth"": 2, ""min_child_weight"": 1}",0.1392,0.8915,35.1,38.0,False
+pe_ampliado__xgboost,"{""max_depth"": 2, ""min_child_weight"": 5}",0.1415,0.8903,32.4,41.0,False
+pe_ampliado__xgboost,"{""max_depth"": 3, ""min_child_weight"": 1}",0.154,0.8861,25.1,17.0,False
+pe_ampliado__xgboost,"{""max_depth"": 3, ""min_child_weight"": 5}",0.153,0.8859,24.8,19.0,False
+pe_ampliado__xgboost,"{""max_depth"": 4, ""min_child_weight"": 1}",0.1535,0.8971,26.5,26.0,False
+pe_ampliado__xgboost,"{""max_depth"": 4, ""min_child_weight"": 5}",0.1552,0.902,33.0,45.0,True

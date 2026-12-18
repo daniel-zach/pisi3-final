@@ -394,6 +394,14 @@ def tabela_por_hora(exp: dict, periodos: dict) -> pd.DataFrame:
 
 # ---------- execução ----------
 
+def arredondar(t: pd.DataFrame, casas: int) -> pd.DataFrame:
+    # Resolver um warn no pandas
+    t = t.copy()
+    numericas = t.select_dtypes("number").columns
+    t[numericas] = t[numericas].round(casas)
+    return t
+
+
 def mostrar(imp, conc, sep, secas, regime, umid, escolha, todos_eps):
     pd.set_option("display.width", 240)
     pd.set_option("display.max_columns", 20)
@@ -434,9 +442,9 @@ def mostrar(imp, conc, sep, secas, regime, umid, escolha, todos_eps):
                         aggfunc="first").to_string())
 
     print("\nEpisódios do teste (atraso do primeiro alerta em horas; vazio = perdido):")
-    print(todos_eps.round(1).to_string(index=False))
+    print(arredondar(todos_eps, 1).to_string(index=False))
     print("\nEscolhidos:")
-    print(escolha.round(1).to_string(index=False))
+    print(arredondar(escolha, 1).to_string(index=False))
 
 
 def main():
@@ -490,8 +498,8 @@ def main():
     secas.round(5).to_csv(ARTEFATOS_DIR / "shap_horas_secas.csv", index=False)
     regime.round(4).to_csv(ARTEFATOS_DIR / "shap_regime.csv", index=False)
     umid.round(4).to_csv(ARTEFATOS_DIR / "shap_umidade_deriva.csv", index=False)
-    linha_tempo.round(4).to_csv(ARTEFATOS_DIR / "shap_episodios_tempo.csv", index=False)
-    cascata.round(4).to_csv(ARTEFATOS_DIR / "shap_episodios_cascata.csv", index=False)
+    arredondar(linha_tempo, 4).to_csv(ARTEFATOS_DIR / "shap_episodios_tempo.csv", index=False)
+    arredondar(cascata, 4).to_csv(ARTEFATOS_DIR / "shap_episodios_cascata.csv", index=False)
     por_hora.to_parquet(ARTEFATOS_DIR / "shap_por_hora.parquet", index=False)
     (ARTEFATOS_DIR / "shap_resumo.json").write_text(json.dumps(resumo, indent=2, ensure_ascii=False),
                                                     encoding="utf-8")

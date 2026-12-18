@@ -25,20 +25,25 @@ def marcar_episodios(df: pd.DataFrame) -> pd.Series:
     return episodio
 
 
-def blocos(df: pd.DataFrame, episodio: pd.Series) -> pd.Series:
+def blocos(df: pd.DataFrame, episodio: pd.Series, juntar_estacoes: bool = False) -> pd.Series:
+    """Bloco de cada hora: estação + dia. Com juntar_estacoes, só o dia, e todas
+    as estações daquele dia entram ou saem juntas da reamostra (chuva forte em
+    estações vizinhas no mesmo dia não é independente)."""
     dia = df["datahora_local"].dt.normalize()
     # Todas as horas de um episódio vão para o dia em que ele começou
     inicio = dia[episodio >= 0].groupby(episodio[episodio >= 0]).transform("min")
     dia = dia.copy()
     dia.loc[inicio.index] = inicio
+    if juntar_estacoes:
+        return dia.dt.strftime("%Y-%m-%d")
     return df["codigo"].astype(str) + "_" + dia.dt.strftime("%Y-%m-%d")
 
 
-def reamostras(df: pd.DataFrame, n: int, seed: int = SEED):
+def reamostras(df: pd.DataFrame, n: int, seed: int = SEED, juntar_estacoes: bool = False):
     """Sorteia n reamostras de blocos de dias, com reposição. Devolve as linhas
     de cada bloco e um gerador com os blocos sorteados em cada reamostra.
     Espera um índice 0..n-1."""
-    codigos, _ = pd.factorize(blocos(df, marcar_episodios(df)))
+    codigos, _ = pd.factorize(blocos(df, marcar_episodios(df), juntar_estacoes))
     ordem = np.argsort(codigos, kind="stable")
     linhas_por_bloco = np.split(ordem, np.flatnonzero(np.diff(codigos[ordem])) + 1)
     n_blocos = len(linhas_por_bloco)
@@ -48,6 +53,18 @@ def reamostras(df: pd.DataFrame, n: int, seed: int = SEED):
         for _ in range(n):
             yield rng.integers(0, n_blocos, n_blocos)
     return linhas_por_bloco, gerar()
+
+
+def pesos_bootstrap(df: pd.DataFrame, n: int, seed: int = SEED, juntar_estacoes: bool = False):
+    """Para cada reamostra, quantas vezes cada linha entrou nela. Dá o mesmo
+    resultado que montar a reamostra, mas deixa calcular as métricas sem copiar
+    nem reordenar os dados a cada vez."""
+    linhas_por_bloco, sorteios = reamostras(df, n, seed, juntar_estacoes)
+    bloco = np.empty(len(df), dtype=int)
+    for b, linhas in enumerate(linhas_por_bloco):
+        bloco[linhas] = b
+    for sorteio in sorteios:
+        yield np.bincount(sorteio, minlength=len(linhas_por_bloco))[bloco].astype(float)
 
 
 def ic_bootstrap(df: pd.DataFrame, metrica: Callable[[pd.DataFrame], float],

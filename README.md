@@ -38,6 +38,10 @@ src/figuras_estado.py figuras da análise de Pernambuco
 src/classificacao.py regressão logística e XGBoost, com e sem os regimes
 src/shap_recife.py  explicação dos classificadores com SHAP
 src/figuras_shap.py figuras do SHAP
+src/metricas_grupo.py métricas por grupo (região, época...) com IC, diferenças e lacunas pareadas
+src/justica_recife.py justiça do classificador do Recife entre épocas, períodos do dia e regimes
+src/justica_regioes.py modelo do Recife contra modelo treinado com as 13 estações, por região
+src/figuras_justica.py figuras da análise de justiça
 src/malha_pe.py    contorno de PE e divisas dos municípios para o mapa (artefatos/pe_mapa.geojson)
 src/componentes.py  pedaços de layout do dashboard
 app.py              dashboard em Plotly Dash (lê só artefatos/)
@@ -64,6 +68,9 @@ python -m src.figuras_estado    # ~5 s
 python -m src.classificacao     # ~2,5 min
 python -m src.shap_recife       # ~5 s
 python -m src.figuras_shap      # ~5 s
+python -m src.justica_recife    # ~20 s
+python -m src.justica_regioes   # ~10 min (treina os modelos de Pernambuco e faz o bootstrap)
+python -m src.figuras_justica   # ~5 s
 python app.py                   # dashboard
 ```
 

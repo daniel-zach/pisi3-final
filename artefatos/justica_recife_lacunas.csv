@@ -1,0 +1,233 @@
+periodo,agrupamento,modelo,politica,metrica,lacuna,ic_inf,ic_sup,grupo_maior,grupo_menor,grupos_usados,grupos_pequenos
+validação 2020,época,logistica__sem_regime,,roc_auc,0.0433,-0.0811,0.1955,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,logistica__sem_regime,limiar único,recall,0.2824,0.1428,0.386,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,logistica__sem_regime,limiar por época,recall,0.0217,-0.2429,0.3624,seca (set-fev),chuvosa (mar-ago),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,logistica__sem_regime,limiar único,falso_alarme,0.0111,0.0057,0.0171,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,logistica__sem_regime,limiar por época,falso_alarme,0.0093,-0.0008,0.0203,seca (set-fev),chuvosa (mar-ago),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,logistica__sem_regime,limiar único,precisao,0.3333,0.173,0.4788,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,logistica__sem_regime,limiar por época,precisao,0.28,0.0993,0.4422,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,logistica__sem_regime,,obs_prev,0.2893,-0.5571,1.1211,seca (set-fev),chuvosa (mar-ago),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,logistica__sem_regime,limiar único,episodios_detectados,0.4091,0.2105,0.6252,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,logistica__sem_regime,limiar por época,episodios_detectados,0.0909,-0.353,0.5134,seca (set-fev),chuvosa (mar-ago),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,xgboost__sem_regime,,roc_auc,0.0623,-0.0628,0.1958,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,xgboost__sem_regime,limiar único,recall,0.3059,0.1666,0.4286,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,xgboost__sem_regime,limiar por época,recall,0.148,-0.2045,0.3897,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,xgboost__sem_regime,limiar único,falso_alarme,0.0096,0.0057,0.014,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,xgboost__sem_regime,limiar por época,falso_alarme,0.0052,-0.0002,0.0107,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,xgboost__sem_regime,limiar único,precisao,,,,,,chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,xgboost__sem_regime,limiar por época,precisao,0.2576,-0.1254,0.5411,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,xgboost__sem_regime,,obs_prev,0.1848,-0.6695,1.0546,seca (set-fev),chuvosa (mar-ago),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,xgboost__sem_regime,limiar único,episodios_detectados,0.5,0.2857,0.7143,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,xgboost__sem_regime,limiar por época,episodios_detectados,0.375,0.0106,0.6583,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,referencia__persistencia,,roc_auc,0.027,-0.1362,0.1932,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,referencia__persistencia,limiar único,recall,0.3176,0.15,0.4367,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,referencia__persistencia,limiar por época,recall,0.1598,-0.1885,0.4118,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,referencia__persistencia,limiar único,falso_alarme,0.0088,0.0029,0.0147,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,referencia__persistencia,limiar por época,falso_alarme,0.0005,-0.0071,0.0078,seca (set-fev),chuvosa (mar-ago),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,referencia__persistencia,limiar único,precisao,0.3553,0.1636,0.5235,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,referencia__persistencia,limiar por época,precisao,0.3017,0.0876,0.4943,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,referencia__persistencia,limiar único,episodios_detectados,0.3636,0.1599,0.5654,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,época,referencia__persistencia,limiar por época,episodios_detectados,0.2386,-0.0958,0.5186,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+validação 2020,período do dia,logistica__sem_regime,,roc_auc,0.0572,-0.0934,0.23,manhã,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,logistica__sem_regime,limiar único,recall,0.2326,-0.0527,0.4828,manhã,madrugada,madrugada | manhã | noite,False
+validação 2020,período do dia,logistica__sem_regime,limiar por época,recall,0.2398,-0.1177,0.5592,noite,madrugada,madrugada | manhã | noite,False
+validação 2020,período do dia,logistica__sem_regime,limiar único,falso_alarme,0.0019,-0.0038,0.0075,manhã,madrugada,madrugada | manhã | noite,False
+validação 2020,período do dia,logistica__sem_regime,limiar por época,falso_alarme,0.0056,-0.0055,0.018,manhã,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,logistica__sem_regime,limiar único,precisao,0.2074,-0.2,0.569,manhã,madrugada,madrugada | manhã | noite,False
+validação 2020,período do dia,logistica__sem_regime,limiar por época,precisao,0.0977,-0.0804,0.2908,manhã,madrugada,madrugada | manhã | noite,False
+validação 2020,período do dia,logistica__sem_regime,,obs_prev,0.3757,-0.2684,1.0593,madrugada,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,logistica__sem_regime,limiar único,episodios_detectados,0.1111,-0.3001,0.5501,madrugada,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,logistica__sem_regime,limiar por época,episodios_detectados,0.0159,-0.5,0.5477,madrugada,manhã,madrugada | manhã | noite,False
+validação 2020,período do dia,xgboost__sem_regime,,roc_auc,0.0687,-0.0647,0.2108,manhã,madrugada,madrugada | manhã | noite,False
+validação 2020,período do dia,xgboost__sem_regime,limiar único,recall,0.2967,-0.0807,0.609,manhã,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,xgboost__sem_regime,limiar por época,recall,0.2585,-0.0,0.5193,manhã,madrugada,madrugada | manhã | noite,False
+validação 2020,período do dia,xgboost__sem_regime,limiar único,falso_alarme,0.0014,-0.0048,0.0075,manhã,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,xgboost__sem_regime,limiar por época,falso_alarme,0.0033,-0.0042,0.0115,madrugada,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,xgboost__sem_regime,limiar único,precisao,0.2667,-0.1165,0.6667,manhã,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,xgboost__sem_regime,limiar por época,precisao,0.1824,-0.1154,0.4313,manhã,madrugada,madrugada | manhã | noite,False
+validação 2020,período do dia,xgboost__sem_regime,,obs_prev,0.1903,-0.6496,0.9576,manhã,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,xgboost__sem_regime,limiar único,episodios_detectados,0.2222,-0.2183,0.6667,madrugada,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,xgboost__sem_regime,limiar por época,episodios_detectados,0.1111,-0.3572,0.5833,madrugada,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,referencia__persistencia,,roc_auc,0.0509,-0.1439,0.2305,manhã,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,referencia__persistencia,limiar único,recall,0.2611,-0.0946,0.6061,manhã,madrugada,madrugada | manhã | noite,False
+validação 2020,período do dia,referencia__persistencia,limiar por época,recall,0.2308,-0.1404,0.5676,manhã,madrugada,madrugada | manhã | noite,False
+validação 2020,período do dia,referencia__persistencia,limiar único,falso_alarme,0.0086,0.0009,0.0178,madrugada,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,referencia__persistencia,limiar por época,falso_alarme,0.0157,0.0057,0.0282,madrugada,noite,madrugada | manhã | noite,False
+validação 2020,período do dia,referencia__persistencia,limiar único,precisao,0.3236,-0.226,0.6296,noite,madrugada,madrugada | manhã | noite,False
+validação 2020,período do dia,referencia__persistencia,limiar por época,precisao,0.2675,-0.1021,0.5168,noite,madrugada,madrugada | manhã | noite,False
+validação 2020,período do dia,referencia__persistencia,limiar único,episodios_detectados,0.0635,-0.4,0.5,manhã,madrugada,madrugada | manhã | noite,False
+validação 2020,período do dia,referencia__persistencia,limiar por época,episodios_detectados,0.1111,-0.3571,0.5417,noite,madrugada,madrugada | manhã | noite,False
+validação 2020,época × período do dia,logistica__sem_regime,,roc_auc,0.0654,-0.0198,0.1664,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,logistica__sem_regime,limiar único,recall,0.2505,-0.09,0.4964,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,logistica__sem_regime,limiar por época,recall,0.2749,-0.0751,0.5162,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,logistica__sem_regime,limiar único,falso_alarme,0.0003,-0.0098,0.0099,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,logistica__sem_regime,limiar por época,falso_alarme,0.0003,-0.0098,0.0099,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,logistica__sem_regime,limiar único,precisao,0.1805,-0.2214,0.5201,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,logistica__sem_regime,limiar por época,precisao,0.196,-0.2143,0.5264,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,logistica__sem_regime,,obs_prev,0.0674,-0.5492,0.7003,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,logistica__sem_regime,limiar único,episodios_detectados,0.0159,-0.55,0.5,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,logistica__sem_regime,limiar por época,episodios_detectados,0.0159,-0.55,0.5,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,xgboost__sem_regime,,roc_auc,0.1154,0.0041,0.2728,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,xgboost__sem_regime,limiar único,recall,0.1595,-0.1005,0.4667,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,xgboost__sem_regime,limiar por época,recall,0.1595,-0.1005,0.4667,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,xgboost__sem_regime,limiar único,falso_alarme,0.0035,-0.0051,0.0129,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,xgboost__sem_regime,limiar por época,falso_alarme,0.0035,-0.0051,0.0129,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,xgboost__sem_regime,limiar único,precisao,0.1515,-0.1739,0.4606,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,xgboost__sem_regime,limiar por época,precisao,0.1515,-0.1739,0.4606,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,xgboost__sem_regime,,obs_prev,0.2352,-0.4179,0.8963,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,xgboost__sem_regime,limiar único,episodios_detectados,0.0159,-0.484,0.5717,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,xgboost__sem_regime,limiar por época,episodios_detectados,0.0159,-0.484,0.5717,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,referencia__persistencia,,roc_auc,0.1147,-0.0411,0.2951,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,referencia__persistencia,limiar único,recall,0.2608,-0.1579,0.6134,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,referencia__persistencia,limiar por época,recall,0.2608,-0.1579,0.6134,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,referencia__persistencia,limiar único,falso_alarme,0.0041,-0.0092,0.0199,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,referencia__persistencia,limiar por época,falso_alarme,0.0041,-0.0092,0.0199,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,referencia__persistencia,limiar único,precisao,0.2049,-0.1982,0.5218,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,referencia__persistencia,limiar por época,precisao,0.2049,-0.1982,0.5218,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,referencia__persistencia,limiar único,episodios_detectados,0.1587,-0.3602,0.6284,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,época × período do dia,referencia__persistencia,limiar por época,episodios_detectados,0.1587,-0.3602,0.6284,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde,False
+validação 2020,regime,logistica__sem_regime,,roc_auc,0.031,-0.0802,0.1217,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,logistica__sem_regime,limiar único,recall,0.4002,0.0251,0.7019,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,logistica__sem_regime,limiar por época,recall,0.4857,0.1296,0.7349,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,logistica__sem_regime,limiar único,falso_alarme,0.0207,0.006,0.0385,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,logistica__sem_regime,limiar por época,falso_alarme,0.0707,0.0442,0.0967,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,logistica__sem_regime,limiar único,precisao,0.2339,-0.0357,0.4413,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,logistica__sem_regime,limiar por época,precisao,0.1087,-0.058,0.2462,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,logistica__sem_regime,,obs_prev,0.1172,-0.3552,0.6113,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,logistica__sem_regime,limiar único,episodios_detectados,0.1478,-0.3274,0.52,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,logistica__sem_regime,limiar por época,episodios_detectados,0.0783,-0.5,0.5839,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,xgboost__sem_regime,,roc_auc,0.0273,-0.1216,0.1251,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,xgboost__sem_regime,limiar único,recall,0.1842,-0.0934,0.4953,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,xgboost__sem_regime,limiar por época,recall,0.281,-0.01,0.555,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,xgboost__sem_regime,limiar único,falso_alarme,0.0103,0.0004,0.0214,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,xgboost__sem_regime,limiar por época,falso_alarme,0.0204,0.0071,0.0347,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,xgboost__sem_regime,limiar único,precisao,0.1667,-0.1237,0.4218,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,xgboost__sem_regime,limiar por época,precisao,0.1474,-0.1149,0.382,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,xgboost__sem_regime,,obs_prev,0.404,-0.1649,0.9566,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,xgboost__sem_regime,limiar único,episodios_detectados,0.2348,-0.2596,0.6,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,xgboost__sem_regime,limiar por época,episodios_detectados,0.0348,-0.5225,0.5387,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,referencia__persistencia,,roc_auc,0.0945,-0.086,0.2329,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,referencia__persistencia,limiar único,recall,0.3245,-0.0239,0.6019,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,referencia__persistencia,limiar por época,recall,0.4212,0.0657,0.6733,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,referencia__persistencia,limiar único,falso_alarme,0.0215,0.0039,0.0409,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,referencia__persistencia,limiar por época,falso_alarme,0.0551,0.0293,0.083,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,referencia__persistencia,limiar único,precisao,0.1854,-0.0615,0.413,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,referencia__persistencia,limiar por época,precisao,0.0941,-0.0969,0.27,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,referencia__persistencia,limiar único,episodios_detectados,0.1043,-0.3628,0.4587,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+validação 2020,regime,referencia__persistencia,limiar por época,episodios_detectados,0.0957,-0.4091,0.6554,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,época,logistica__sem_regime,,roc_auc,0.0525,-0.0302,0.1505,seca (set-fev),chuvosa (mar-ago),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,logistica__sem_regime,limiar único,recall,0.3452,0.0913,0.5466,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,logistica__sem_regime,limiar por época,recall,0.0119,-0.3959,0.4932,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,logistica__sem_regime,limiar único,falso_alarme,0.0289,0.018,0.0411,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,logistica__sem_regime,limiar por época,falso_alarme,0.004,-0.0151,0.0248,seca (set-fev),chuvosa (mar-ago),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,logistica__sem_regime,limiar único,precisao,0.1711,-0.0559,0.4322,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,logistica__sem_regime,limiar por época,precisao,0.2677,0.0753,0.4334,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,logistica__sem_regime,,obs_prev,0.1749,-0.3978,0.872,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,logistica__sem_regime,limiar único,episodios_detectados,0.25,-0.4126,0.625,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,logistica__sem_regime,limiar por época,episodios_detectados,0.0,0.0,0.0,chuvosa (mar-ago),chuvosa (mar-ago),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,xgboost__sem_regime,,roc_auc,0.0525,-0.0336,0.147,seca (set-fev),chuvosa (mar-ago),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,xgboost__sem_regime,limiar único,recall,0.373,0.168,0.511,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,xgboost__sem_regime,limiar por época,recall,0.123,-0.1941,0.428,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,xgboost__sem_regime,limiar único,falso_alarme,0.016,0.0094,0.024,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,xgboost__sem_regime,limiar por época,falso_alarme,0.0058,-0.0044,0.0163,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,xgboost__sem_regime,limiar único,precisao,0.4196,0.1712,0.5898,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,xgboost__sem_regime,limiar por época,precisao,0.3363,0.0712,0.539,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,xgboost__sem_regime,,obs_prev,0.3709,-0.3114,1.1365,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,xgboost__sem_regime,limiar único,episodios_detectados,0.3929,0.2105,0.5652,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,xgboost__sem_regime,limiar por época,episodios_detectados,0.1071,-0.4615,0.6885,seca (set-fev),chuvosa (mar-ago),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,referencia__persistencia,,roc_auc,0.0001,-0.1406,0.0945,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,referencia__persistencia,limiar único,recall,0.2262,0.0085,0.3966,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,referencia__persistencia,limiar por época,recall,0.2262,0.0085,0.3966,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,referencia__persistencia,limiar único,falso_alarme,0.017,0.0089,0.0266,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,referencia__persistencia,limiar por época,falso_alarme,0.0113,0.0023,0.0217,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,referencia__persistencia,limiar único,precisao,0.2424,-0.0062,0.4564,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,referencia__persistencia,limiar por época,precisao,0.2992,0.0862,0.4783,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,referencia__persistencia,limiar único,episodios_detectados,0.1786,-0.478,0.5714,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,época,referencia__persistencia,limiar por época,episodios_detectados,0.1786,-0.478,0.5714,chuvosa (mar-ago),seca (set-fev),chuvosa (mar-ago) | seca (set-fev),True
+teste 2021,período do dia,logistica__sem_regime,,roc_auc,0.1296,0.0286,0.2468,tarde,madrugada,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,logistica__sem_regime,limiar único,recall,0.2223,-0.0136,0.4892,noite,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,logistica__sem_regime,limiar por época,recall,0.1937,-0.052,0.4653,noite,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,logistica__sem_regime,limiar único,falso_alarme,0.0064,-0.0072,0.0183,manhã,tarde,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,logistica__sem_regime,limiar por época,falso_alarme,0.0205,0.0023,0.037,noite,tarde,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,logistica__sem_regime,limiar único,precisao,0.1507,-0.0761,0.4007,noite,tarde,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,logistica__sem_regime,limiar por época,precisao,0.0865,-0.1046,0.2804,noite,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,logistica__sem_regime,,obs_prev,0.2103,-0.2589,0.7438,madrugada,noite,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,logistica__sem_regime,limiar único,episodios_detectados,0.2078,-0.3556,0.6889,tarde,madrugada,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,logistica__sem_regime,limiar por época,episodios_detectados,0.1429,-0.4449,0.6753,tarde,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,xgboost__sem_regime,,roc_auc,0.1068,0.0206,0.2115,tarde,madrugada,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,xgboost__sem_regime,limiar único,recall,0.2063,-0.0804,0.5397,noite,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,xgboost__sem_regime,limiar por época,recall,0.1777,-0.1067,0.5083,noite,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,xgboost__sem_regime,limiar único,falso_alarme,0.0106,0.003,0.0191,noite,tarde,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,xgboost__sem_regime,limiar por época,falso_alarme,0.0176,0.0086,0.0287,madrugada,tarde,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,xgboost__sem_regime,limiar único,precisao,0.2121,-0.1114,0.5,tarde,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,xgboost__sem_regime,limiar por época,precisao,0.3074,-0.0803,0.5353,tarde,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,xgboost__sem_regime,,obs_prev,0.2053,-0.4595,0.8475,tarde,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,xgboost__sem_regime,limiar único,episodios_detectados,0.3896,-0.125,0.8467,noite,madrugada,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,xgboost__sem_regime,limiar por época,episodios_detectados,0.2857,-0.3333,0.8,noite,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,referencia__persistencia,,roc_auc,0.1415,-0.0387,0.3088,tarde,madrugada,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,referencia__persistencia,limiar único,recall,0.1659,-0.154,0.4894,noite,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,referencia__persistencia,limiar por época,recall,0.1659,-0.154,0.4894,noite,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,referencia__persistencia,limiar único,falso_alarme,0.0085,-0.0031,0.0197,manhã,tarde,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,referencia__persistencia,limiar por época,falso_alarme,0.0134,0.0003,0.0266,manhã,tarde,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,referencia__persistencia,limiar único,precisao,0.2222,-0.2,0.5714,noite,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,referencia__persistencia,limiar por época,precisao,0.2498,-0.1339,0.5744,noite,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,referencia__persistencia,limiar único,episodios_detectados,0.2857,-0.3333,0.8,noite,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,período do dia,referencia__persistencia,limiar por época,episodios_detectados,0.2857,-0.3333,0.8,noite,manhã,madrugada | manhã | tarde | noite,False
+teste 2021,época × período do dia,logistica__sem_regime,,roc_auc,0.1361,-0.0146,0.324,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,logistica__sem_regime,limiar único,recall,0.1712,-0.0575,0.4584,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,logistica__sem_regime,limiar por época,recall,0.1712,-0.0575,0.4584,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,logistica__sem_regime,limiar único,falso_alarme,0.0082,-0.0139,0.0316,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,logistica__sem_regime,limiar por época,falso_alarme,0.0082,-0.0139,0.0316,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,logistica__sem_regime,limiar único,precisao,0.1292,-0.1116,0.3782,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,logistica__sem_regime,limiar por época,precisao,0.1292,-0.1116,0.3782,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,logistica__sem_regime,,obs_prev,0.064,-0.4187,0.5969,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,logistica__sem_regime,limiar único,episodios_detectados,0.1964,-0.4,0.7143,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,logistica__sem_regime,limiar por época,episodios_detectados,0.1964,-0.4,0.7143,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,xgboost__sem_regime,,roc_auc,0.1039,-0.038,0.2557,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,xgboost__sem_regime,limiar único,recall,0.175,-0.0968,0.4862,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,xgboost__sem_regime,limiar por época,recall,0.175,-0.0968,0.4862,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,xgboost__sem_regime,limiar único,falso_alarme,0.0137,-0.0017,0.0304,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,xgboost__sem_regime,limiar por época,falso_alarme,0.0137,-0.0017,0.0304,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,xgboost__sem_regime,limiar único,precisao,0.081,-0.2424,0.4026,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,xgboost__sem_regime,limiar por época,precisao,0.081,-0.2424,0.4026,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,xgboost__sem_regime,,obs_prev,0.1767,-0.4361,0.7272,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,xgboost__sem_regime,limiar único,episodios_detectados,0.3214,-0.2284,0.8333,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,xgboost__sem_regime,limiar por época,episodios_detectados,0.3214,-0.2284,0.8333,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,referencia__persistencia,,roc_auc,0.1264,-0.0755,0.3304,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,referencia__persistencia,limiar único,recall,0.1351,-0.2205,0.5063,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,referencia__persistencia,limiar por época,recall,0.1351,-0.2205,0.5063,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,referencia__persistencia,limiar único,falso_alarme,0.0054,-0.01,0.0218,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,referencia__persistencia,limiar por época,falso_alarme,0.0054,-0.01,0.0218,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,referencia__persistencia,limiar único,precisao,0.1613,-0.2749,0.5944,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,referencia__persistencia,limiar por época,precisao,0.1733,-0.2702,0.6111,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · manhã + tarde,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,referencia__persistencia,limiar único,episodios_detectados,0.1964,-0.4,0.7143,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,época × período do dia,referencia__persistencia,limiar por época,episodios_detectados,0.1964,-0.4,0.7143,chuvosa (mar-ago) · noite,chuvosa (mar-ago) · madrugada,chuvosa (mar-ago) · madrugada | chuvosa (mar-ago) · manhã + tarde | chuvosa (mar-ago) · noite,False
+teste 2021,regime,logistica__sem_regime,,roc_auc,0.0139,-0.0684,0.1216,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,logistica__sem_regime,limiar único,recall,0.088,-0.094,0.2623,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,logistica__sem_regime,limiar por época,recall,0.0399,-0.1495,0.2261,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,logistica__sem_regime,limiar único,falso_alarme,0.0399,0.0181,0.0632,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,logistica__sem_regime,limiar por época,falso_alarme,0.0976,0.0635,0.1318,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,logistica__sem_regime,limiar único,precisao,0.1024,-0.0675,0.2762,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,logistica__sem_regime,limiar por época,precisao,0.1845,0.0434,0.31,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,logistica__sem_regime,,obs_prev,0.1743,-0.1532,0.5149,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,logistica__sem_regime,limiar único,episodios_detectados,0.2381,-0.1653,0.6001,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,logistica__sem_regime,limiar por época,episodios_detectados,0.1905,-0.2143,0.5429,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,xgboost__sem_regime,,roc_auc,0.0023,-0.0739,0.1032,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,xgboost__sem_regime,limiar único,recall,0.0032,-0.2381,0.2715,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,xgboost__sem_regime,limiar por época,recall,0.0394,-0.2059,0.3,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,xgboost__sem_regime,limiar único,falso_alarme,0.0051,-0.0025,0.0143,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,xgboost__sem_regime,limiar por época,falso_alarme,0.0225,0.0105,0.0365,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,xgboost__sem_regime,limiar único,precisao,0.0633,-0.2299,0.2933,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,xgboost__sem_regime,limiar por época,precisao,0.0997,-0.1194,0.3338,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,xgboost__sem_regime,,obs_prev,0.02,-0.3901,0.4238,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,xgboost__sem_regime,limiar único,episodios_detectados,0.1111,-0.3132,0.5144,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,xgboost__sem_regime,limiar por época,episodios_detectados,0.0159,-0.3949,0.4167,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,referencia__persistencia,,roc_auc,0.0539,-0.0371,0.1473,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,referencia__persistencia,limiar único,recall,0.044,-0.2662,0.373,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,referencia__persistencia,limiar por época,recall,0.044,-0.2662,0.373,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,referencia__persistencia,limiar único,falso_alarme,0.0231,0.0075,0.0403,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,referencia__persistencia,limiar por época,falso_alarme,0.0339,0.0163,0.0521,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,referencia__persistencia,limiar único,precisao,0.13,-0.1715,0.4358,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,referencia__persistencia,limiar por época,precisao,0.1718,-0.1062,0.4492,1 · próximo do normal,2 · mais úmido,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,referencia__persistencia,limiar único,episodios_detectados,0.0159,-0.4,0.4167,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False
+teste 2021,regime,referencia__persistencia,limiar por época,episodios_detectados,0.0159,-0.4,0.4167,2 · mais úmido,1 · próximo do normal,1 · próximo do normal | 2 · mais úmido,False

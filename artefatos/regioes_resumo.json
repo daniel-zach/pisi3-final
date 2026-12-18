@@ -1,0 +1,374 @@
+{
+  "umidade_apagada": [
+    {
+      "codigo": "A329",
+      "inicio": "2019-02",
+      "fim": "2020-12",
+      "meses": 23,
+      "desvio_medio": -35.15516510649134
+    }
+  ],
+  "horas_teste": {
+    "principal": 132124,
+    "sem umidade": 155744
+  },
+  "pesos": {
+    "logistica": {
+      "class_weight": "balanced"
+    },
+    "xgboost": {
+      "scale_pos_weight": 10.0
+    }
+  },
+  "modelos": {
+    "pe__logistica": {
+      "treino": "Pernambuco",
+      "algoritmo": "logistica",
+      "variaveis": "sem_regime",
+      "colunas": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "orvalho_c",
+        "deficit_orvalho",
+        "umid_pct",
+        "umid_tend_3h",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos"
+      ],
+      "params": {
+        "alpha": 1000,
+        "class_weight": "balanced"
+      },
+      "calibracao": [
+        0.7436876575367919,
+        -5.124498965376975
+      ],
+      "limiar": 0.12881,
+      "limiar_regiao": {
+        "Litoral/Mata": 0.15884,
+        "Agreste": 0.08158,
+        "Sertão": 0.11843
+      }
+    },
+    "pe__xgboost": {
+      "treino": "Pernambuco",
+      "algoritmo": "xgboost",
+      "variaveis": "sem_regime",
+      "colunas": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "orvalho_c",
+        "deficit_orvalho",
+        "umid_pct",
+        "umid_tend_3h",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos"
+      ],
+      "params": {
+        "max_depth": 3,
+        "min_child_weight": 5,
+        "scale_pos_weight": 10.0,
+        "arvores_mediana": 18
+      },
+      "calibracao": [
+        2.1701364517211914,
+        -0.5048599243164062
+      ],
+      "limiar": 0.12884,
+      "limiar_regiao": {
+        "Litoral/Mata": 0.10885,
+        "Agreste": 0.08789,
+        "Sertão": 0.19646
+      }
+    },
+    "pe_sem_umidade__logistica": {
+      "treino": "Pernambuco",
+      "algoritmo": "logistica",
+      "variaveis": "sem_umidade",
+      "colunas": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos"
+      ],
+      "params": {
+        "alpha": 1000,
+        "class_weight": "balanced"
+      },
+      "calibracao": [
+        0.6562629180820306,
+        -5.0923277370827185
+      ],
+      "limiar": 0.0992,
+      "limiar_regiao": {
+        "Litoral/Mata": 0.10405,
+        "Agreste": 0.11284,
+        "Sertão": 0.09531
+      }
+    },
+    "pe_sem_umidade__xgboost": {
+      "treino": "Pernambuco",
+      "algoritmo": "xgboost",
+      "variaveis": "sem_umidade",
+      "colunas": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos"
+      ],
+      "params": {
+        "max_depth": 4,
+        "min_child_weight": 5,
+        "scale_pos_weight": 10.0,
+        "arvores_mediana": 32
+      },
+      "calibracao": [
+        1.626376748085022,
+        -1.3204925060272217
+      ],
+      "limiar": 0.1699,
+      "limiar_regiao": {
+        "Litoral/Mata": 0.11129,
+        "Agreste": 0.09243,
+        "Sertão": 0.15455
+      }
+    },
+    "pe_ampliado__xgboost": {
+      "treino": "Pernambuco",
+      "algoritmo": "xgboost",
+      "variaveis": "ampliado",
+      "colunas": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "orvalho_c",
+        "deficit_orvalho",
+        "umid_pct",
+        "umid_tend_3h",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos",
+        "vento_u",
+        "vento_v",
+        "vento_vel_ms",
+        "regiao_litoral",
+        "regiao_agreste",
+        "regiao_sertao"
+      ],
+      "params": {
+        "max_depth": 4,
+        "min_child_weight": 5,
+        "scale_pos_weight": 10.0,
+        "arvores_mediana": 45
+      },
+      "calibracao": [
+        1.457350492477417,
+        -1.563462734222412
+      ],
+      "limiar": 0.16547,
+      "limiar_regiao": {
+        "Litoral/Mata": 0.13984,
+        "Agreste": 0.09097,
+        "Sertão": 0.20528
+      }
+    },
+    "recife__logistica": {
+      "treino": "Recife",
+      "algoritmo": "logistica",
+      "variaveis": "sem_regime",
+      "colunas": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "orvalho_c",
+        "deficit_orvalho",
+        "umid_pct",
+        "umid_tend_3h",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos"
+      ],
+      "params": {
+        "alpha": 100,
+        "class_weight": "balanced"
+      },
+      "calibracao": [
+        0.7996005582637989,
+        -4.277511620444736
+      ],
+      "limiar": 0.16989,
+      "limiar_regiao": {
+        "Litoral/Mata": 0.16989,
+        "Agreste": 0.05444,
+        "Sertão": 0.03978
+      }
+    },
+    "recife__xgboost": {
+      "treino": "Recife",
+      "algoritmo": "xgboost",
+      "variaveis": "sem_regime",
+      "colunas": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "orvalho_c",
+        "deficit_orvalho",
+        "umid_pct",
+        "umid_tend_3h",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos"
+      ],
+      "params": {
+        "max_depth": 3,
+        "min_child_weight": 1,
+        "scale_pos_weight": 10,
+        "arvores_mediana": 83
+      },
+      "calibracao": [
+        0.9912462830543518,
+        -2.1769886016845703
+      ],
+      "limiar": 0.1705,
+      "limiar_regiao": {
+        "Litoral/Mata": 0.1705,
+        "Agreste": 0.06519,
+        "Sertão": 0.06896
+      }
+    },
+    "recife_sem_umidade__logistica": {
+      "treino": "Recife",
+      "algoritmo": "logistica",
+      "variaveis": "sem_umidade",
+      "colunas": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos"
+      ],
+      "params": {
+        "alpha": 100,
+        "class_weight": "balanced"
+      },
+      "calibracao": [
+        0.7826653581749384,
+        -4.219951141352799
+      ],
+      "limiar": 0.12124,
+      "limiar_regiao": {
+        "Litoral/Mata": 0.12124,
+        "Agreste": 0.13108,
+        "Sertão": 0.15216
+      }
+    },
+    "recife_sem_umidade__xgboost": {
+      "treino": "Recife",
+      "algoritmo": "xgboost",
+      "variaveis": "sem_umidade",
+      "colunas": [
+        "precip_mm",
+        "precip_3h",
+        "precip_6h",
+        "precip_24h",
+        "pressao_anom",
+        "pressao_tend_3h",
+        "temp_c",
+        "radiacao_kjm2",
+        "hora_sin",
+        "hora_cos",
+        "mes_sin",
+        "mes_cos"
+      ],
+      "params": {
+        "max_depth": 2,
+        "min_child_weight": 5,
+        "scale_pos_weight": 10,
+        "arvores_mediana": 75
+      },
+      "calibracao": [
+        1.1719422340393066,
+        -2.0452334880828857
+      ],
+      "limiar": 0.16496,
+      "limiar_regiao": {
+        "Litoral/Mata": 0.16496,
+        "Agreste": 0.1252,
+        "Sertão": 0.13186
+      }
+    },
+    "referencia__persistencia": {
+      "treino": "referência",
+      "algoritmo": "referencia",
+      "variaveis": "persistencia",
+      "colunas": [
+        "precip_3h"
+      ],
+      "params": {},
+      "calibracao": null,
+      "limiar": 6.8,
+      "limiar_regiao": {
+        "Litoral/Mata": 10.4,
+        "Agreste": 7.4,
+        "Sertão": 5.2
+      }
+    }
+  }
+}

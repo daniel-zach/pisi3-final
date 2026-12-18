@@ -1,0 +1,72 @@
+{
+  "politicas": [
+    "limiar único",
+    "limiar por época"
+  ],
+  "min_episodios": 10,
+  "limiares": {
+    "logistica__sem_regime": {
+      "limiar único": 0.16989,
+      "limiar por época": {
+        "chuvosa (mar-ago)": 0.16988785564899445,
+        "seca (set-fev)": 0.021913088858127594
+      }
+    },
+    "xgboost__sem_regime": {
+      "limiar único": 0.1705,
+      "limiar por época": {
+        "chuvosa (mar-ago)": 0.17050325870513916,
+        "seca (set-fev)": 0.05321083590388298
+      }
+    },
+    "referencia__persistencia": {
+      "limiar único": 10.4,
+      "limiar por época": {
+        "chuvosa (mar-ago)": 10.400000000000002,
+        "seca (set-fev)": 4.800000000000003
+      }
+    }
+  },
+  "epoca_periodo": [
+    {
+      "epoca": "chuvosa (mar-ago)",
+      "periodo_dia": "madrugada",
+      "epoca_periodo": "chuvosa (mar-ago) · madrugada"
+    },
+    {
+      "epoca": "chuvosa (mar-ago)",
+      "periodo_dia": "manhã",
+      "epoca_periodo": "chuvosa (mar-ago) · manhã + tarde"
+    },
+    {
+      "epoca": "chuvosa (mar-ago)",
+      "periodo_dia": "noite",
+      "epoca_periodo": "chuvosa (mar-ago) · noite"
+    },
+    {
+      "epoca": "chuvosa (mar-ago)",
+      "periodo_dia": "tarde",
+      "epoca_periodo": "chuvosa (mar-ago) · manhã + tarde"
+    },
+    {
+      "epoca": "seca (set-fev)",
+      "periodo_dia": "madrugada",
+      "epoca_periodo": "seca (set-fev)"
+    },
+    {
+      "epoca": "seca (set-fev)",
+      "periodo_dia": "manhã",
+      "epoca_periodo": "seca (set-fev)"
+    },
+    {
+      "epoca": "seca (set-fev)",
+      "periodo_dia": "noite",
+      "epoca_periodo": "seca (set-fev)"
+    },
+    {
+      "epoca": "seca (set-fev)",
+      "periodo_dia": "tarde",
+      "epoca_periodo": "seca (set-fev)"
+    }
+  ]
+}
