@@ -47,13 +47,13 @@ def fig_shap_grupos(recorte: str = "todas as horas") -> go.Figure:
     fig = go.Figure()
     for a in ALGORITMOS:
         g = t[t["algoritmo"] == a].set_index("nome").reindex(ordem)
-        hover = [f"{NOME_ALGORITMO[a]} · {n}<br>{p:.0%} do |SHAP| total<br>média |SHAP|: {decimal(v)} log-odds"
+        hover = [f"{NOME_ALGORITMO[a]} · {n}<br>{p:.0%} do SHAP absoluto total<br>SHAP absoluto médio: {decimal(v)} log-odds"
                  for n, p, v in zip(g.index, g["participacao"], g["media_abs"])]
         fig.add_trace(barras_h(list(ordem), g["participacao"] * 100, NOME_ALGORITMO[a], COR_ALGORITMO[a], hover))
     fig.update_layout(barmode="group", bargroupgap=0.1)
-    fig.update_xaxes(title="participação na média do |SHAP| (%)", ticksuffix="%")
+    fig.update_xaxes(title="participação na média do SHAP absoluto (%)", ticksuffix="%")
     return estilo(fig, f"Quanto cada grupo de variáveis mexe no escore · {recorte}",
-                  "Teste 2021, modelos sem regime. Média do |SHAP| de cada grupo dividida pela soma: mede quanto "
+                  "Teste 2021, modelos sem regime. Média do SHAP absoluto de cada grupo dividida pela soma: mede quanto "
                   "o grupo afasta o escore da hora média, inclusive quando isso não ajuda a separar eventos.", 460)
 
 
@@ -92,11 +92,11 @@ def fig_shap_variaveis() -> go.Figure:
     fig = go.Figure()
     for a in ALGORITMOS:
         g = t[t["algoritmo"] == a].set_index("nome").reindex(ordem)
-        hover = [f"{NOME_ALGORITMO[a]} · {n}<br>{p:.0%} do |SHAP| total · {int(r)}º lugar"
+        hover = [f"{NOME_ALGORITMO[a]} · {n}<br>{p:.0%} do SHAP absoluto total · {int(r)}º lugar"
                  for n, p, r in zip(g.index, g["participacao"], g["posicao"])]
         fig.add_trace(barras_h(list(ordem), g["participacao"] * 100, NOME_ALGORITMO[a], COR_ALGORITMO[a], hover))
     fig.update_layout(barmode="group", bargroupgap=0.1)
-    fig.update_xaxes(title="participação na média do |SHAP| (%)", ticksuffix="%")
+    fig.update_xaxes(title="participação na média do SHAP absoluto (%)", ticksuffix="%")
     return estilo(fig, "Ordem das variáveis na logística e no XGBoost",
                   f"Teste 2021, todas as horas. Spearman entre os dois: {decimal(rho_v)} por variável e "
                   f"{decimal(rho_g)} por grupo. Ponto de orvalho, umidade e déficit são quase a mesma "
@@ -113,7 +113,7 @@ def fig_shap_regime() -> go.Figure:
         g = t[t["algoritmo"] == a].set_index("nome").reindex(ordem)
         for coluna, nome, cor in [("participacao_sem_regime", "sem regime", CINZA),
                                   ("participacao_com_regime", "com o regime do K-Means", COR_ALGORITMO[a])]:
-            hover = [f"{NOME_ALGORITMO[a]} · {n} · {nome}<br>{p:.1%} do |SHAP| total" if pd.notna(p)
+            hover = [f"{NOME_ALGORITMO[a]} · {n} · {nome}<br>{p:.1%} do SHAP absoluto total" if pd.notna(p)
                      else f"{n}: não entra sem regime" for n, p in zip(g.index, g[coluna])]
             fig.add_trace(barras_h(list(ordem), g[coluna] * 100, nome, cor, hover, showlegend=j == 1,
                                    legendgroup=coluna), 1, j)
@@ -196,6 +196,68 @@ def fig_shap_dependencia(variavel: str = "chuva 3 h", algoritmo: str = "xgboost"
                   "Contorno preto: horas seguidas de chuva forte.", 480)
 
 
+def espalhar(x: np.ndarray, faixas: int = 80, largura: float = 0.4) -> np.ndarray:
+    # Deslocamento vertical do beeswarm: dentro de cada faixa de SHAP os pontos se alternam
+    # acima e abaixo da linha, então a altura do "enxame" mostra onde há mais horas
+    if len(x) == 0:
+        return x
+    faixa = np.digitize(x, np.linspace(x.min(), x.max() + 1e-9, faixas))
+    ordem = np.argsort(faixa, kind="stable")
+    posicao = np.empty(len(x))
+    _, inicio, contagem = np.unique(faixa[ordem], return_index=True, return_counts=True)
+    for i, n in zip(inicio, contagem):
+        j = np.arange(n)
+        posicao[ordem[i:i + n]] = np.where(j % 2 == 0, 1, -1) * ((j + 1) // 2)
+    maior = max(np.abs(posicao).max(), 1)
+    return posicao / maior * largura
+
+
+def cor_relativa(v: pd.Series) -> np.ndarray:
+    # Valor da variável entre 0 (baixo) e 1 (alto), cortando os 5% de cada ponta como o pacote shap faz
+    baixo, alto = v.quantile(0.05), v.quantile(0.95)
+    if baixo == alto:
+        baixo, alto = v.min(), v.max()
+    return ((v.clip(baixo, alto) - baixo) / ((alto - baixo) or 1)).to_numpy()
+
+
+def fig_shap_beeswarm(algoritmo: str = "logistica", recorte: str = "todas as horas") -> go.Figure:
+    t = ler("shap_por_hora.parquet")
+    t = t[t["divisao"] == "teste"]
+    if recorte != "todas as horas":
+        seca = t["precip_3h"] == 0
+        t = t[seca if recorte.startswith("sem chuva") else ~seca]
+    # De cima para baixo, da variável que mais mexe no escore para a que menos mexe
+    media_abs = {v: t[f"shap_{algoritmo}__{v}"].abs().mean() for v in VARIAVEIS}
+    ordem = sorted(VARIAVEIS, key=media_abs.get)
+    data = t["datahora_local"].dt.strftime("%d/%m/%Y %H h").to_numpy()
+    xs, ys, cores, hover = [], [], [], []
+    for i, v in enumerate(ordem):
+        s = t[f"shap_{algoritmo}__{v}"].to_numpy()
+        bruto = t[COLUNA_BRUTA[v]]
+        xs.append(s)
+        ys.append(i + espalhar(s))
+        cores.append(cor_relativa(bruto))
+        casas = 0 if v in ("hora", "mês") else 1
+        valor = [decimal(b, casas) for b in bruto]
+        hover.append([f"{d}<br>{v}: {b} {UNIDADE[v]}<br>SHAP: {decimal(x)}" for d, b, x in zip(data, valor, s)])
+    fig = go.Figure(go.Scattergl(
+        x=np.concatenate(xs), y=np.concatenate(ys), mode="markers", showlegend=False,
+        marker=dict(size=4, opacity=0.7, color=np.concatenate(cores), cmin=0, cmax=1,
+                    colorscale=[[0, "#1757ac"], [0.5, "#b0b0b0"], [1, "#dc3c3d"]],
+                    colorbar=dict(title="valor da<br>variável", thickness=12, tickvals=[0, 1],
+                                  ticktext=["baixo", "alto"], len=0.6)),
+        text=np.concatenate(hover), hovertemplate="%{text}<extra></extra>"))
+    fig.add_vline(x=0, line=dict(color=EIXO, width=1))
+    fig.update_yaxes(tickvals=list(range(len(ordem))), ticktext=ordem, range=[-0.7, len(ordem) - 0.3],
+                     showgrid=False, zeroline=False)
+    fig.update_xaxes(title="SHAP (log-odds): à direita aumenta a chance de alerta, à esquerda diminui")
+    return estilo(fig, f"Beeswarm do SHAP · {NOME_ALGORITMO[algoritmo]} · {recorte}",
+                  "Teste 2021, " + f"{len(t):,} horas".replace(",", ".") + ", um ponto por hora em cada variável. "
+                  + "Variáveis em ordem de SHAP absoluto médio. Cor: valor medido naquela hora, do mais baixo (azul) ao "
+                  "mais alto (vermelho). Hora e mês são cíclicos: para eles a cor só indica a posição no relógio e no "
+                  "calendário.", 680)
+
+
 def fig_shap_episodio(tipo: str = "perdido", algoritmo: str = "logistica") -> go.Figure:
     t = ler("shap_episodios_tempo.csv")
     t = t[(t["tipo"] == tipo) & (t["algoritmo"] == algoritmo)].copy()
@@ -223,6 +285,7 @@ def fig_shap_episodio(tipo: str = "perdido", algoritmo: str = "logistica") -> go
         fig.add_vrect(x0=x - pd.Timedelta(minutes=30), x1=x + pd.Timedelta(minutes=30), row="all", col=1,
                       fillcolor="#f2a600", opacity=0.25, line_width=0, layer="below")
     fig.update_yaxes(title="%", rangemode="tozero", row=1, col=1)
+    fig.update_xaxes(tickformat="%d/%m %H h")
     fig.update_layout(hovermode="x unified")
     ep = t.iloc[0]
     inicio = pd.Timestamp(ep["inicio_episodio"])
@@ -263,6 +326,8 @@ FIGURAS = {
     "shap_separacao_secas": fig_shap_separacao,
     "shap_separacao_todas": lambda: fig_shap_separacao("todas as horas"),
     "shap_variaveis": fig_shap_variaveis,
+    "shap_beeswarm_logistica": fig_shap_beeswarm,
+    "shap_beeswarm_xgboost": lambda: fig_shap_beeswarm("xgboost"),
     "shap_regime": fig_shap_regime,
     "shap_umidade_deriva": fig_shap_umidade,
     "shap_dependencia_chuva3h": fig_shap_dependencia,

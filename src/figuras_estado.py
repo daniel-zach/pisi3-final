@@ -11,8 +11,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 from src.config import ARTEFATOS_DIR, REPORTS_DIR
-from src.figuras import (CINZA, DESTAQUE, DIVERGENTE, EIXO, GRADE, NOMES_VARIAVEIS, SEQUENCIAL, TEXTO, TEXTO_2,
-                         decimal, estilo, ler)
+from src.figuras import CINZA, DESTAQUE, EIXO, NOMES_VARIAVEIS, SEQUENCIAL, TEXTO_2, decimal, estilo, ler
 
 # Cores das regiões (diferentes das cores dos regimes do Recife)
 COR_REGIAO = {"Litoral/Mata": "#6a4ce2", "Agreste": "#008a17", "Sertão": "#f2a600"}
@@ -192,7 +191,7 @@ def fig_compostos(variavel: str = "orvalho_c_desvio", periodo: str = "2018-2020"
                                      fillcolor="rgba(23,87,172,0.15)" if classe == "forte" else "rgba(156,156,156,0.2)",
                                      line=dict(width=0), hoverinfo="skip", showlegend=False), 1, col)
             fig.add_trace(go.Scatter(x=g["defasagem"], y=g["media"], mode="lines", line=dict(color=cor, width=2.2),
-                                     name=f"chuva que vira forte" if classe == "forte" else "chuva que fica fraca",
+                                     name="chuva que vira forte" if classe == "forte" else "chuva que fica fraca",
                                      legendgroup=classe, showlegend=col == 1,
                                      hovertemplate=f"{regiao}, {classe} ({n} inícios)<br>%{{x}} h: %{{y:+.2f}} "
                                                    f"{unidade(variavel)}<extra></extra>"), 1, col)

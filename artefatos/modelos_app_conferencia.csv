@@ -1,0 +1,23 @@
+modelo,horas,dif_max,dif_media,alertas,alertas_diferentes,comparacao,sem_previsao,so_numa
+recife__logistica,15501,2.7200464103316335e-15,2.408702253411554e-18,254.0,0.0,motor × modelo original,,
+recife__xgboost,15501,1.8018912673056775e-07,2.1749122923803846e-09,181.0,0.0,motor × modelo original,,
+recife_sem_umidade__logistica,15647,1.354472090042691e-14,2.817515568944827e-18,323.0,0.0,motor × modelo original,,
+recife_sem_umidade__xgboost,15647,1.4715271601239976e-07,2.540111526306766e-09,203.0,1.0,motor × modelo original,,
+pe__logistica,198313,1.765254609153999e-14,1.0768425088946166e-18,987.0,0.0,motor × modelo original,,
+pe__xgboost,198313,1.896013866464763e-07,1.5084523440854545e-09,1253.0,0.0,motor × modelo original,,
+pe_sem_umidade__logistica,225039,3.608224830031759e-14,8.441508242961839e-19,1349.0,0.0,motor × modelo original,,
+pe_sem_umidade__xgboost,225039,2.0155868191151782e-07,1.571767921607146e-09,1071.0,1.0,motor × modelo original,,
+pe_ampliado__xgboost,190522,2.1538237748863764e-07,1.3131066873339863e-09,900.0,0.0,motor × modelo original,,
+recife__logistica,15501,2.977721802466249e-08,3.645637011043675e-10,,,motor × previsões salvas (classif_previsoes),0.0,
+recife__xgboost,15501,1.8018912673056775e-07,2.1749122923803846e-09,,,motor × previsões salvas (classif_previsoes),0.0,
+recife_sem_umidade__logistica,15501,2.9369392362532665e-08,3.3623057646138765e-10,,,motor × previsões salvas (classif_previsoes),0.0,
+recife_sem_umidade__xgboost,15501,1.4715271601239976e-07,2.530932911827761e-09,,,motor × previsões salvas (classif_previsoes),0.0,
+recife__logistica,198313,7.776141874860087e-08,6.80253213394551e-10,495.0,1.0,pe_features × base do dashboard,,0.0
+recife__xgboost,198313,0.0,0.0,477.0,0.0,pe_features × base do dashboard,,0.0
+recife_sem_umidade__logistica,225039,1.3911178653458478e-08,8.104627928428493e-11,1591.0,0.0,pe_features × base do dashboard,,0.0
+recife_sem_umidade__xgboost,225039,0.0,0.0,945.0,0.0,pe_features × base do dashboard,,0.0
+pe__logistica,198313,5.922579909833914e-08,5.718232760243787e-10,987.0,0.0,pe_features × base do dashboard,,0.0
+pe__xgboost,198313,0.0,0.0,1253.0,0.0,pe_features × base do dashboard,,0.0
+pe_sem_umidade__logistica,225039,1.3798795522879104e-08,1.5126783260603943e-10,1349.0,0.0,pe_features × base do dashboard,,0.0
+pe_sem_umidade__xgboost,225039,0.0,0.0,1070.0,0.0,pe_features × base do dashboard,,0.0
+pe_ampliado__xgboost,190522,0.0,0.0,900.0,0.0,pe_features × base do dashboard,,0.0

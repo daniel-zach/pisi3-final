@@ -451,6 +451,31 @@ def avaliar(previsoes: pd.DataFrame, modelos: dict, periodos: list, n: int):
     return pd.DataFrame(metricas), pd.DataFrame(diferencas), pd.concat(tabela_eps, ignore_index=True)
 
 
+def metricas_treino(d: pd.DataFrame, modelos: dict) -> pd.DataFrame:
+    """Métricas de cada modelo no próprio treino, sem bootstrap. Servem para
+    comparar com a validação e o teste e ver se o modelo decorou o treino."""
+    y = d["alvo"].to_numpy()
+    linhas = []
+    for info in modelos.values():
+        valores = metricas_hora(y, prever(info, d), info["limiar"], info["probabilidade"])
+        for nome, v in zip(METRICAS_HORA, valores):
+            linhas.append({"periodo": "treino 2018-2019", "recorte": RECORTES[0],
+                           "algoritmo": info["algoritmo"], "conjunto": info["conjunto"],
+                           "metrica": nome, "valor": v, "horas": len(y), "horas_evento": int(y.sum())})
+    return pd.DataFrame(linhas)
+
+
+def comparar_treino(treino: pd.DataFrame, metricas: pd.DataFrame, nome: str) -> pd.DataFrame:
+    """Uma métrica no treino, na validação e no teste, e a queda do treino para a validação."""
+    t = treino[treino["metrica"] == nome].set_index(["algoritmo", "conjunto"])["valor"].rename("treino")
+    m = metricas[(metricas["recorte"] == RECORTES[0]) & (metricas["metrica"] == nome)
+                 & metricas["periodo"].isin(["validação 2020", "teste 2021"])]
+    m = m.pivot(index=["algoritmo", "conjunto"], columns="periodo", values="valor")
+    tabela = pd.concat([t, m], axis=1)
+    tabela["treino − validação"] = tabela["treino"] - tabela["validação 2020"]
+    return tabela.round(3)
+
+
 def variacao_sementes(modelos, df, validacao, teste) -> pd.DataFrame:
     """PR-AUC de cada semente do XGBoost sozinha e da média das 10."""
     linhas = []
@@ -604,6 +629,7 @@ def main():
     sementes = variacao_sementes(modelos, df, validacao, teste)
     calibracao = tabela_calibracao(previsoes, modelos)
     controle = controle_deriva(metricas, diferencas)
+    treino_metricas = metricas_treino(df[treino], modelos)
 
     principais = [m for m in modelos.values() if m["conjunto"] in CONJUNTOS_PRINCIPAIS]
     melhor = max(principais, key=lambda m: m["pr_auc_validacao"])
@@ -630,6 +656,7 @@ def main():
     controle.round(4).to_csv(
         ARTEFATOS_DIR / "classif_deriva_controle.csv", index=False)
     sementes.round(4).to_csv(ARTEFATOS_DIR / "classif_sementes.csv", index=False)
+    treino_metricas.round(4).to_csv(ARTEFATOS_DIR / "classif_treino.csv", index=False)
     calibracao.round(5).to_csv(ARTEFATOS_DIR / "classif_calibracao.csv", index=False)
     tabela_eps["inicio_local"] = (pd.to_datetime(tabela_eps["inicio"]).dt.tz_localize("UTC")
                                   .dt.tz_convert("America/Recife").dt.tz_localize(None))
@@ -647,6 +674,9 @@ def main():
                 MODELS_DIR / "recife_classificadores.joblib")
 
     mostrar(metricas, diferencas, controle, sementes, pesos)
+    for nome in ["pr_auc", "roc_auc", "recall"]:
+        print(f"\n{nome} no treino, na validação e no teste (todas as horas):")
+        print(comparar_treino(treino_metricas, metricas, nome).to_string())
     print(f"\nMelhor na validação: {resumo['melhor_na_validacao']}. Tempo total: {time.time() - t0:.0f} s")
 
 

@@ -71,7 +71,7 @@ def estilo(fig: go.Figure, titulo: str, subtitulo: str = "", altura: int = 460,
                                       for l in linhas_sub)
     topo = 12 + 22 * len(linhas_titulo) + 18 * len(linhas_sub) + 8
     tem_legenda = fig.layout.showlegend is not False and sum(
-        1 for t in fig.data if t.showlegend is not False and t.name) >= 2
+        1 for t in fig.data if getattr(t, "showlegend", None) is not False and t.name) >= 2
     margem_topo = topo + (28 if tem_legenda else 0) + (34 if paineis else 14)
     # Linhas a mais no título ou no subtítulo aumentam a figura, para o gráfico não encolher
     altura += 22 * (len(linhas_titulo) - 1) + 18 * max(len(linhas_sub) - 1, 0)
@@ -185,8 +185,7 @@ def fig_regimes_mes_hora() -> go.Figure:
 def fig_transicoes() -> go.Figure:
     t = ler("eda_regimes_transicoes.csv").pivot(index="de", columns="para", values="prob")
     dur = ler("eda_regimes_duracao.csv").set_index("regime")
-    rotulo_y = [f"{NOME_REGIME[r]}<br><span style='font-size:11px'>dura em média {dur.loc[r, 'media_h']:.0f} h</span>"
-                for r in t.index]
+    rotulo_y = [f"{NOME_REGIME[r]} (dura {dur.loc[r, 'media_h']:.0f} h em média)" for r in t.index]
     fig = go.Figure(go.Heatmap(
         z=t.values * 100, x=[NOME_REGIME[int(c)] for c in t.columns], y=rotulo_y,
         text=[[f"{v:.0%}" for v in linha] for linha in t.values], texttemplate="%{text}",
@@ -204,7 +203,7 @@ def fig_transicoes() -> go.Figure:
 def fig_pca_cargas() -> go.Figure:
     cargas = ler("pca_cargas.csv").set_index("variavel")
     var = ler("pca_variancia.csv").set_index("componente")["variancia"]
-    colunas = [f"{c}<br><span style='font-size:11px'>{var[c]:.0%} da variância</span>" for c in cargas.columns]
+    colunas = [f"{c} ({var[c]:.0%} da variância)" for c in cargas.columns]
     fig = go.Figure(go.Heatmap(
         z=cargas.values, x=colunas, y=[NOMES_VARIAVEIS[v] for v in cargas.index],
         text=[[f"{v:+.2f}" for v in linha] for linha in cargas.values], texttemplate="%{text}",
@@ -249,6 +248,81 @@ def fig_kmeans_vs_gmm() -> go.Figure:
     return estilo(fig, "K-Means e GMM encontram quase os mesmos regimes",
                   f"Treino. Concordância de {resumo['concordancia_treino']:.0%}, ARI {decimal(resumo['ari_treino'])}, "
                   f"NMI {decimal(resumo['nmi_treino'])}. A maior troca é na fronteira entre o normal e o úmido.", 440)
+
+
+NOME_MODELO_CLUSTER = {"kmeans": "K-Means", "gmm": "GMM"}
+# Cores dos grupos quando k não é 3: começam pelas dos regimes e seguem numa ordem fixa
+CORES_GRUPOS = [COR_REGIME[0], COR_REGIME[1], COR_REGIME[2], "#f2a600", "#ee7fac", "#7a5cd6", "#8c6d3f", "#2fa8b8"]
+
+
+def cotovelo(k: pd.Series, valor: pd.Series) -> int:
+    # Ponto mais distante da reta entre o primeiro e o último k, com os dois eixos entre 0 e 1
+    x = (k - k.min()) / (k.max() - k.min())
+    y = (valor - valor.min()) / (valor.max() - valor.min())
+    distancia = (1 - x) - y if y.iloc[0] > y.iloc[-1] else x - y
+    return int(k[distancia.abs().idxmax()])
+
+
+def fig_cotovelo() -> go.Figure:
+    d = ler("clusters_cotovelo.csv")
+    resumo = ler_json("clusters_resumo.json")
+    k = resumo["k"]
+    curvas = [("kmeans_inercia", "K-Means: inércia (soma das distâncias² ao centro)"),
+              ("gmm_bic", f"GMM ({resumo['gmm_covariancia']}): BIC")]
+    fig = make_subplots(1, 2, subplot_titles=[t for _, t in curvas], horizontal_spacing=0.1)
+    joelhos = {}
+    for i, (col, _) in enumerate(curvas, start=1):
+        joelho = joelhos[col] = cotovelo(d["k"], d[col])
+        fig.add_trace(go.Scatter(
+            x=d["k"], y=d[col], mode="lines+markers", line=dict(color=CINZA, width=2), showlegend=False,
+            marker=dict(size=9, color=[DESTAQUE if x == k else CINZA for x in d["k"]],
+                        line=dict(color="white", width=2)),
+            hovertemplate="k = %{x}: %{y:,.0f}<extra></extra>"), 1, i)
+        y = d.loc[d["k"] == joelho, col].iloc[0]
+        fig.add_annotation(x=joelho, y=y, text=f"cotovelo: k = {joelho}", showarrow=True, arrowhead=0,
+                           ax=40, ay=-40, font=dict(color=TEXTO_2, size=12), arrowcolor=EIXO, row=1, col=i)
+    fig.update_xaxes(title_text="k (número de grupos)", dtick=1)
+    fig.update_yaxes(title_text="inércia", col=1)
+    fig.update_yaxes(title_text="BIC (menor é melhor)", col=2)
+    return estilo(fig, "Curva do cotovelo: inércia do K-Means e BIC do GMM",
+                  f"Treino 2018-19, no espaço do PCA. Ponto azul: k = {k}, o escolhido. A inércia sempre cai com mais "
+                  f"grupos e não tem uma dobra nítida (o cotovelo calculado fica em k = {joelhos['kmeans_inercia']}); "
+                  f"o BIC quase para de cair a partir de k = {joelhos['gmm_bic']}.", 440, paineis=True)
+
+
+def fig_silhueta(modelo: str = "kmeans", k: int | str | None = None) -> go.Figure:
+    k = int(k) if k else ler_json("clusters_resumo.json")["k"]
+    d = ler("clusters_silhueta_amostras.parquet")
+    d = d[(d["modelo"] == modelo) & (d["k"] == k)]
+    media = d["silhueta"].mean()
+    fig = go.Figure()
+    base, espaco = 0, max(len(d) // 60, 10)
+    # Um "faca" por grupo: as horas em ordem de silhueta, do maior para o menor
+    for g in sorted(d["grupo"].unique(), reverse=True):
+        v = np.sort(d.loc[d["grupo"] == g, "silhueta"].to_numpy())
+        nome = NOME_REGIME[g] if k == 3 else f"grupo {g}"
+        cor = COR_REGIME[g] if k == 3 else CORES_GRUPOS[g]
+        resumo = (f"{nome}<br>{len(v):,} horas da amostra<br>silhueta média {v.mean():.2f}<br>"
+                  f"{(v < 0).mean():.0%} com silhueta negativa").replace(",", ".")
+        y = np.arange(base, base + len(v))
+        fig.add_trace(go.Scatter(x=v, y=y, mode="lines", fill="tozerox", name=nome, line=dict(color=cor, width=0.5),
+                                 fillcolor=cor, opacity=0.85, text=[resumo] * len(v),
+                                 hovertemplate="%{text}<extra></extra>"))
+        fig.add_annotation(x=-0.02, y=base + len(v) / 2, text=str(g), showarrow=False, xanchor="right",
+                           font=dict(color=TEXTO_2, size=12))
+        base += len(v) + espaco
+    fig.add_vline(x=0, line=dict(color=EIXO, width=1))
+    fig.add_vline(x=media, line=dict(color=TEXTO, width=1.5, dash="dash"),
+                  annotation_text=f"média {decimal(media)}", annotation_position="top right",
+                  annotation_font=dict(color=TEXTO_2, size=12))
+    fig.update_yaxes(showticklabels=False, showgrid=False, title_text="horas da amostra, por grupo")
+    fig.update_xaxes(title_text="silhueta (−1 a 1)", range=[min(-0.25, d["silhueta"].min() - 0.02), 0.8])
+    negativas = (d["silhueta"] < 0).mean()
+    ordem = "Grupos numerados do mais seco (0) para o mais úmido. " if k != 3 else ""
+    return estilo(fig, f"Silhueta de cada hora · {NOME_MODELO_CLUSTER[modelo]} com k = {k}",
+                  f"Amostra de {len(d):,} horas do treino. ".replace(",", ".") + ordem
+                  + f"Perto de 1, a hora está bem dentro do seu grupo; perto de 0, na fronteira; abaixo de 0, mais "
+                  f"perto de outro grupo ({negativas:.0%} das horas).", 520)
 
 
 # Outliers
@@ -461,6 +535,8 @@ FIGURAS = {
     "pca_cargas": fig_pca_cargas,
     "clusters_escolha_k": fig_escolha_k,
     "clusters_kmeans_vs_gmm": fig_kmeans_vs_gmm,
+    "clusters_cotovelo": fig_cotovelo,
+    "clusters_silhueta": fig_silhueta,
     "regimes_perfil": fig_perfil_regimes,
     "regimes_taxa_chuva_recente": fig_taxa_chuva_recente,
     "regimes_taxa_epoca_periodo": fig_taxa_epoca_periodo,

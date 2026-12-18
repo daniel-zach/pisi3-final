@@ -23,18 +23,19 @@ O trabalho tem quatro partes:
 4. **Justiça:** o desempenho é parecido entre épocas do ano, períodos do dia e
    regiões? Treinar com todas as estações de PE reduz a diferença?
 
-Tudo é apresentado em um dashboard em Plotly Dash. Os modelos são treinados em
-2018-19, ajustados em 2020 e testados depois (2021 no Recife; 2021 a jun/2024
-nas demais estações). Todas as métricas têm intervalo de confiança de 95% por
-bootstrap de blocos de dias.
+Os modelos são treinados em 2018-19, ajustados em 2020 e testados depois (2021
+no Recife; 2021 a jun/2024 nas demais estações). Todas as métricas têm
+intervalo de confiança de 95% por bootstrap de blocos de dias. Os resultados
+estão num dashboard em Plotly Dash (seção [Dashboard](#dashboard)).
 
 ## Perguntas
 
 - **PP1:** Que regimes meteorológicos aparecem no Recife após a redução de
   dimensionalidade, e K-Means e GMM encontram os mesmos?
-- **PP2:** Esses regimes melhoram a previsão de chuva forte, e o desempenho é
-  justo entre épocas, horários e regiões? Treinar com mais dados de PE reduz a
-  desigualdade?
+- **PP2:** Esses regimes melhoram a previsão de chuva forte com 3 horas de
+  antecedência, e em que o modelo se apoia (SHAP) quando alerta?
+- **PP3:** O desempenho é parecido entre épocas do ano, períodos do dia e
+  regiões, e treinar com as estações de Pernambuco reduz as diferenças?
 
 ## Principais achados e conclusões
 
@@ -68,12 +69,13 @@ bootstrap de blocos de dias.
   0,30 no teste, contra 2% de taxa base), e XGBoost e regressão logística ficam
   praticamente empatados.
 - O modelo funciona como um detector de persistência: nenhum modelo alerta em
-  hora sem chuva nas 3 horas anteriores, e só de 3% a 9% dos episódios recebem
-  alerta antes da chuva começar. O SHAP confirma que o alerta vem da chuva
+  hora sem chuva nas 3 horas anteriores, e só 4 dos 32 episódios do teste (12%)
+  recebem alerta da regressão logística antes de a chuva forte começar (2 no
+  XGBoost). O SHAP confirma que o alerta vem da chuva
   recente; sem chuva, a umidade e a época do ano aumentam o risco, mas não
   chegam perto do limiar.
 
-**PP2 – Justiça**
+**PP3 – Justiça**
 - No Recife, o modelo quase não alerta na época seca (recall entre 0 e 0,08), e o
   recall da época chuvosa fica cerca de 0,35 acima. Um limiar por época elimina
   essa diferença, ao custo de mais alarmes falsos.
@@ -88,6 +90,20 @@ bootstrap de blocos de dias.
   Muitas comparações são, por isso, exploratórias.
 - Prever o início da chuva continua sem solução com este conjunto de variáveis.
 
+## Dashboard
+
+Em Plotly Dash, publicado no Plotly Cloud (link no topo). Tem dois modos, com a
+mesma base de gráficos:
+
+- **Pesquisa:** conta o trabalho em quatro atos (Conhecer, Entender, Prever,
+  Questionar). Cada página responde uma pergunta: a resposta em uma frase, o
+  gráfico principal, como ler e um bloco recolhido com o detalhe. Páginas:
+  Início, Dados, Qualidade, Onde e quando, Tipos de tempo, Previsão,
+  Explicação, Simulação, Justiça e Conclusões.
+- **Explorar:** os mesmos gráficos em abas, sem texto, com todos os controles,
+  filtros na lateral, tabela com os números, CSV e PNG para baixar e um link
+  que reproduz a tela.
+
 ## Estrutura e tecnologias
 
 **Tecnologias:** Python, pandas, NumPy, PyArrow, scikit-learn, XGBoost, SHAP,
@@ -96,11 +112,12 @@ SciPy, Plotly, Dash (dashboard) e Plotly Cloud (deploy).
 ```
 original-dataset/   CSVs anuais do INMET (não versionados)
 data/               dados tratados e modelos treinados (não versionados)
-artefatos/          tabelas pequenas que o dashboard lê (versionadas)
+artefatos/          tabelas pequenas, cópia enxuta da base horária e modelos
+                    exportados, que o dashboard lê (versionados)
 reports/            tabelas de cobertura e composição das regiões
 src/                pipeline: extração, pré-processamento, clusterização,
                     EDA, classificação, SHAP, justiça e figuras
-paginas/            páginas do dashboard
+paginas/            páginas do dashboard (Pesquisa) e a página Explorar (abas)
 assets/             estilo do dashboard
 app.py              dashboard em Plotly Dash
 docs/metodologia.md decisões e detalhes de cada etapa
@@ -128,8 +145,10 @@ Kaggle, coloque em `original-dataset/` e rode os scripts em ordem:
 ```bash
 python -m src.extract_pe
 python -m src.preprocess
+python -m src.base_app
 python -m src.avaliacao
 python -m src.clustering
+python -m src.silhueta
 python -m src.eda
 python -m src.figuras
 python -m src.eda_estado
@@ -142,5 +161,6 @@ python -m src.figuras_shap
 python -m src.justica_recife
 python -m src.justica_regioes
 python -m src.figuras_justica
+python -m src.exportar_modelos
 python app.py
 ```
